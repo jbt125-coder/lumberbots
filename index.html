@@ -11,7 +11,7 @@
       --safe-top: env(safe-area-inset-top, 12px);
       --safe-bottom: env(safe-area-inset-bottom, 16px);
       --accent: #38bdf8;
-      --glass-bg: rgba(10, 14, 24, 0.68);
+      --glass-bg: rgba(10, 14, 24, 0.72);
       --glass-border: rgba(255, 255, 255, 0.18);
     }
 
@@ -35,6 +35,10 @@
       color: #f8fafc;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     #game-canvas {
       position: fixed;
       inset: 0;
@@ -53,7 +57,7 @@
       right: 16px;
       transform: translateY(-50%);
       z-index: 999;
-      background: rgba(127, 29, 29, 0.95);
+      background: rgba(127, 29, 29, 0.96);
       border: 2px solid #fca5a5;
       border-radius: 16px;
       padding: 16px;
@@ -94,7 +98,6 @@
       transition: opacity 0.04s ease-out;
     }
 
-    /* Hazard Vignette (Lava heat warning) */
     #hazard-vignette {
       position: fixed;
       inset: 0;
@@ -193,7 +196,6 @@
       white-space: nowrap;
     }
 
-    /* Dimension Lock / Shift Ready Pill */
     #shift-lock-btn {
       margin-top: 6px;
       width: 100%;
@@ -231,7 +233,6 @@
       50% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.85); }
     }
 
-    /* Player Axe & Ability Loadout Pill */
     .loadout-row {
       display: flex;
       align-items: stretch;
@@ -300,6 +301,23 @@
       font-size: 8.5px;
       color: #bae6fd;
       white-space: nowrap;
+    }
+
+    #fizzy-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.92), rgba(234, 179, 8, 0.92));
+      border: 1px solid #fef08a;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #1e1b04;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.65);
+    }
+    #fizzy-pill.active {
+      display: flex;
     }
 
     /* Live Leaderboard Card */
@@ -383,7 +401,19 @@
       font-weight: 600;
     }
 
-    /* Right Mini Controls Row (Sound + Camera) */
+    .run-record-bar {
+      margin-top: 4px;
+      padding-top: 3px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .rec-win { color: #4ade80; }
+    .rec-loss { color: #f87171; }
+    .rec-rnd { color: #38bdf8; }
+
     .right-mini-row {
       display: flex;
       align-items: center;
@@ -418,11 +448,11 @@
     /* Status Toast Pill */
     #status-toast {
       position: fixed;
-      top: calc(var(--safe-top) + 132px);
+      top: calc(var(--safe-top) + 148px);
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       z-index: 22;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.24);
@@ -443,7 +473,24 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Crosshair in 1st Person */
+    #look-hint {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 150px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.72);
+      background: rgba(15, 23, 42, 0.52);
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.4s ease;
+    }
+
     #crosshair {
       position: fixed;
       top: 50%;
@@ -479,7 +526,6 @@
       pointer-events: none;
     }
 
-    /* Virtual Analog Joystick */
     #joystick-zone {
       width: 122px;
       height: 122px;
@@ -515,7 +561,6 @@
       pointer-events: none;
     }
 
-    /* Right-Hand Ergonomic 2x2 Action Cluster */
     #action-cluster {
       display: grid;
       grid-template-columns: repeat(2, 64px);
@@ -539,6 +584,7 @@
       justify-content: center;
       gap: 3px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
       transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease;
     }
 
@@ -565,7 +611,6 @@
       border-color: rgba(74, 222, 128, 0.58);
     }
 
-    /* STUN Button (20s cooldown, 5s stun) */
     #btn-stun {
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.78), rgba(234, 179, 8, 0.72));
       border-color: rgba(254, 240, 138, 0.75);
@@ -579,7 +624,6 @@
       opacity: 0.62;
     }
 
-    /* Jetpack THRUST button */
     #btn-thrust {
       background: linear-gradient(135deg, rgba(2, 132, 199, 0.65), rgba(56, 189, 248, 0.48));
       border-color: rgba(125, 211, 252, 0.68);
@@ -591,22 +635,311 @@
       box-shadow: 0 0 22px rgba(249, 115, 22, 0.65);
     }
 
-    #look-hint {
+    /* Full-Screen Modal Overlays */
+    .modal-screen {
       position: fixed;
-      bottom: calc(var(--safe-bottom) + 150px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.68);
-      background: rgba(0, 0, 0, 0.4);
-      padding: 4px 10px;
-      border-radius: 999px;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: calc(var(--safe-top) + 12px) 16px calc(var(--safe-bottom) + 16px) 16px;
+      background: radial-gradient(circle at 50% 25%, rgba(15, 23, 42, 0.42) 0%, rgba(7, 11, 22, 0.88) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    .modal-screen * {
+      touch-action: pan-y;
+    }
+
+    /* Clean Minimal Title Overlay (ONLY Title + Live 3D Lumberbot Demo + Glowing START Button) */
+    #title-screen {
+      background: linear-gradient(
+        180deg,
+        rgba(7, 11, 22, 0.72) 0%,
+        rgba(7, 11, 22, 0.04) 36%,
+        rgba(7, 11, 22, 0.04) 68%,
+        rgba(7, 11, 22, 0.78) 100%
+      );
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      justify-content: space-between;
+      padding-top: calc(var(--safe-top) + 32px);
+      padding-bottom: calc(var(--safe-bottom) + 36px);
       pointer-events: none;
-      transition: opacity 0.6s ease;
-      white-space: nowrap;
+    }
+    #title-screen .title-hero-top {
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      pointer-events: none;
+    }
+    #title-screen .title-hero-bottom {
+      width: 100%;
+      max-width: 300px;
+      pointer-events: auto;
+    }
+
+    /* Center-Screen 3, 2, 1, CHOP!!! Countdown Overlay */
+    #countdown-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.25) 0%, transparent 70%);
+    }
+    #countdown-text {
+      font-size: 76px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde047;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85), 0 0 36px rgba(250, 204, 21, 0.85);
+      transform: scale(1);
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #countdown-text.chop-go {
+      font-size: 62px;
+      color: #4ade80;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.9), 0 0 44px rgba(74, 222, 128, 0.95);
+    }
+
+    .title-card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(10, 15, 28, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 16px 15px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .game-logo-wrap {
+      text-align: center;
+    }
+    .game-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 3px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+    .game-title {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #fde047 52%, #4ade80 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.75));
+    }
+
+    .glow-start-btn {
+      width: 100%;
+      border: 2px solid #fef08a;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #052e16;
+      background: linear-gradient(135deg, #4ade80 0%, #facc15 100%);
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.72), 0 0 42px rgba(250, 204, 21, 0.45);
+      cursor: pointer;
+      animation: glowStartPulse 1.5s infinite ease-in-out;
+      transition: transform 0.1s ease;
+    }
+    .glow-start-btn:active {
+      transform: scale(0.96);
+    }
+    @keyframes glowStartPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(74, 222, 128, 0.65), 0 0 32px rgba(250, 204, 21, 0.35);
+        filter: brightness(1.0);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(74, 222, 128, 0.95), 0 0 54px rgba(250, 204, 21, 0.75);
+        filter: brightness(1.1);
+      }
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 11px;
+    }
+    .info-box-title {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #fde047;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rules-list {
+      font-size: 11px;
+      line-height: 1.42;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rules-list strong {
+      color: #ffffff;
+    }
+
+    .axe-guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .axe-card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 7px 8px;
+      text-align: left;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+    .axe-card.selected {
+      border-color: #fde047;
+      background: rgba(250, 204, 21, 0.16);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
+    }
+    .axe-card:active {
+      transform: scale(0.97);
+    }
+    .axe-card-hdr {
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .axe-card-desc {
+      font-size: 9.5px;
+      line-height: 1.3;
+      color: #cbd5e1;
+    }
+
+    .hs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    .hs-table th {
+      text-align: left;
+      font-size: 9px;
+      font-weight: 800;
+      color: #94a3b8;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hs-table td {
+      padding: 4px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #f1f5f9;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .hs-table tr.hs-new td {
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+    }
+    .new-badge {
+      display: inline-block;
+      font-size: 8px;
+      font-weight: 900;
+      background: #facc15;
+      color: #1e1b04;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .fizzy-reward-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(250, 204, 21, 0.16));
+      border: 1.5px solid #facc15;
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.28);
+    }
+    .fizzy-bottle-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.7);
+    }
+    .strike-banner {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1.5px solid #f87171;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fecaca;
+      text-align: center;
+    }
+    .stat-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat-pill-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .stat-pill-lbl {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-top: 2px;
     }
   </style>
 </head>
@@ -622,8 +955,174 @@
   <div id="hazard-vignette"></div>
   <div id="crosshair"></div>
 
-  <!-- Top HUD -->
-  <header id="top-hud">
+  <!-- 3, 2, 1, CHOP!!! Countdown Overlay -->
+  <div id="countdown-overlay" class="hidden" aria-live="assertive">
+    <div id="countdown-text">3</div>
+  </div>
+
+  <!-- Step 1: Minimal Title & Live Lumberbot Demo Screen (ONLY Title + Animation + Glowing START Button) -->
+  <section id="title-screen" class="modal-screen" aria-label="Lumberbot Challenge Title Screen">
+    <div class="title-hero-top">
+      <div class="game-kicker">MULTIVERSE VOXEL ARENA</div>
+      <h1 class="game-title">LUMBERBOT CHALLENGE</h1>
+    </div>
+
+    <div class="title-hero-bottom">
+      <button id="btn-start-game" class="glow-start-btn">▶ START</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Rules & Axes Pop-Up Modal with CONTINUE Button -->
+  <section id="rules-modal" class="modal-screen hidden" aria-label="Rules and Axes Overview">
+    <div class="title-card">
+      <div class="game-logo-wrap">
+        <div class="game-kicker">HOW TO PLAY</div>
+        <h2 class="game-title" style="font-size:22px;">RULES &amp; LOADOUT</h2>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">
+          <span>📜 ARENA RULES</span>
+          <span>3 STRIKES = OUT</span>
+        </div>
+        <div class="rules-list">
+          <div>• <strong>Out-Chop Rival Bots:</strong> Beat CHOP-X9, TIMBER-02 &amp; TWIGGY-7 before the cycling <strong>30s → 60s → 90s</strong> timer hits 00:00.</div>
+          <div>• <strong>Fly, Stun &amp; Reforest:</strong> Hold <strong>THRUST</strong> to boost, release to sink &amp; chop. Fire <strong>STUN</strong> (20s CD) to freeze rivals for 5s. Clear all trees to summon a dimension bird that drops turbo-growing seeds!</div>
+          <div>• <strong>1st Place Fizzy Oil:</strong> Finish 1st place to drink a <strong>Bottle of Fizzy Oil</strong> for <strong>2.0× speed</strong> for 20s next round! Finish <strong>last place 3 times</strong> = Game Over.</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">
+          <span>🪓 CHOOSE YOUR AXE (SWAP ANYTIME)</span>
+          <span style="color:#38bdf8;">TAP TO EQUIP</span>
+        </div>
+        <div style="font-size:10px;color:#cbd5e1;line-height:1.35;">
+          Tap an axe below or tap the top-left <strong>AXE</strong> HUD pill / <strong>🎲</strong> during any round:
+        </div>
+        <div class="axe-guide-grid" id="title-axe-grid">
+          <button type="button" class="axe-card selected" data-axe-idx="0">
+            <div class="axe-card-hdr" style="color:#d8b4fe;">🟣 Plasma Cleaver</div>
+            <div class="axe-card-desc">Purple semicircle arc in front; Wide Cleave slices clusters at once.</div>
+          </button>
+          <button type="button" class="axe-card" data-axe-idx="1">
+            <div class="axe-card-hdr" style="color:#cbd5e1;">⚙️ Twin-Rotor Saw</div>
+            <div class="axe-card-desc">Grey full-circle rotor ring; Rapid Multi-Chop fastest swing rate.</div>
+          </button>
+          <button type="button" class="axe-card" data-axe-idx="2">
+            <div class="axe-card-hdr" style="color:#7dd3fc;">⚡ Seismic Maul</div>
+            <div class="axe-card-desc">Lightning hammer ground slam; AoE trees + stuns nearby bots 3s.</div>
+          </button>
+          <button type="button" class="axe-card" data-axe-idx="3">
+            <div class="axe-card-hdr" style="color:#38bdf8;">💠 Chrono Hatchet</div>
+            <div class="axe-card-desc">Blue diagonal front slash; Haste burst + trims 1s off STUN CD/tree.</div>
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-rules-continue" class="glow-start-btn">CONTINUE →</button>
+    </div>
+  </section>
+
+  <!-- End-of-Round Summary & Fizzy Oil Reward Modal -->
+  <section id="round-modal" class="modal-screen hidden" aria-label="Round Results">
+    <div class="title-card">
+      <div class="game-logo-wrap">
+        <div class="game-kicker" id="rm-kicker">ROUND 1 COMPLETE</div>
+        <h2 class="game-title" id="rm-heading" style="font-size:22px;">1ST PLACE VICTORY!</h2>
+      </div>
+
+      <div id="rm-fizzy-box" class="fizzy-reward-banner">
+        <div class="fizzy-bottle-icon">🍾</div>
+        <div style="font-size:11px;line-height:1.38;color:#fef9c3;">
+          <div style="font-weight:900;font-size:12.5px;color:#fde047;">BOTTLE OF FIZZY OIL WON!</div>
+          You chugged the Fizzy Oil! Enjoy <strong>2.0× Movement &amp; Chop Speed</strong> for the first <strong>20 seconds</strong> of the next dimension!
+        </div>
+      </div>
+
+      <div id="rm-strike-box" class="strike-banner hidden">
+        ⚠️ LAST PLACE FINISH! Strike <span id="rm-strike-count">1</span> / 3 — Lose 3 times and it's Game Over!
+      </div>
+
+      <div class="stat-pill-grid">
+        <div class="stat-pill">
+          <div class="stat-pill-val" id="rm-round-trees">0</div>
+          <div class="stat-pill-lbl">Round Trees</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" id="rm-total-trees">0</div>
+          <div class="stat-pill-lbl">Total Run Trees</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" style="color:#4ade80;" id="rm-wins">0</div>
+          <div class="stat-pill-lbl">1st Place Wins</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" style="color:#f87171;" id="rm-losses">0 / 3</div>
+          <div class="stat-pill-lbl">Last-Place Losses</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title"><span>DIMENSION STANDINGS</span></div>
+        <div id="rm-standings" class="rules-list"></div>
+      </div>
+
+      <button id="btn-next-round" class="glow-start-btn">🌀 WARP TO NEXT DIMENSION</button>
+    </div>
+  </section>
+
+  <!-- 3-Strike Game Over Screen -->
+  <section id="gameover-screen" class="modal-screen hidden" aria-label="Game Over">
+    <div class="title-card">
+      <div class="game-logo-wrap">
+        <div class="game-kicker" style="color:#f87171;">3 LAST-PLACE LOSSES</div>
+        <h2 class="game-title" style="font-size:24px;background:linear-gradient(135deg,#ffffff,#f87171,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">GAME OVER</h2>
+      </div>
+
+      <div class="stat-pill-grid">
+        <div class="stat-pill">
+          <div class="stat-pill-val" style="color:#fde047;" id="go-total-trees">0</div>
+          <div class="stat-pill-lbl">Total Trees Chopped</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" style="color:#38bdf8;" id="go-rounds-lasted">0</div>
+          <div class="stat-pill-lbl">Rounds Lasted</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" style="color:#4ade80;" id="go-wins">0</div>
+          <div class="stat-pill-lbl">1st Place Wins</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" style="color:#f87171;" id="go-losses">3 / 3</div>
+          <div class="stat-pill-lbl">Last-Place Losses</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">
+          <span>🏆 TOP 5 HIGHEST SCORING ROUNDS</span>
+          <span style="color:#fde047;">ALL-TIME</span>
+        </div>
+        <table class="hs-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ROUND TREES</th>
+              <th>RUN TOTAL</th>
+              <th>ROUNDS</th>
+            </tr>
+          </thead>
+          <tbody id="go-hs-body"></tbody>
+        </table>
+      </div>
+
+      <button id="btn-play-again" class="glow-start-btn">🔄 PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <!-- Top HUD (hidden during title/rules screens) -->
+  <header id="top-hud" class="hidden">
     <div class="hud-col-left">
       <div class="hud-card">
         <div id="dim-title-row">
@@ -649,6 +1148,11 @@
         </button>
         <button id="btn-rand-loadout" aria-label="Randomize Axe and Ability">🎲</button>
       </div>
+
+      <div id="fizzy-pill">
+        <span>🍾</span>
+        <span id="fizzy-timer-text">FIZZY OIL 2X: 20.0s</span>
+      </div>
     </div>
 
     <div class="hud-col-right">
@@ -658,6 +1162,11 @@
           <span>DIM / TOT</span>
         </div>
         <div id="lb-list"></div>
+        <div class="run-record-bar">
+          <span class="rec-win" id="hud-wins">0W</span>
+          <span class="rec-loss" id="hud-losses">0/3L</span>
+          <span class="rec-rnd" id="hud-round">RND 1</span>
+        </div>
       </div>
 
       <div class="right-mini-row">
@@ -675,18 +1184,16 @@
     </div>
   </header>
 
-  <div id="status-toast">Hold THRUST to boost • Release to sink & chop</div>
-  <div id="look-hint">DRAG TO LOOK • HOLD THRUST TO BOOST</div>
+  <div id="status-toast">Hold THRUST to boost • Release to sink &amp; chop</div>
+  <div id="look-hint" class="hidden">DRAG TO LOOK • HOLD THRUST TO BOOST</div>
 
-  <!-- Bottom Ergonomic Touch Controls -->
-  <footer id="bottom-controls">
-    <!-- Left Thumb: 360 Virtual Joystick -->
+  <!-- Bottom Ergonomic Touch Controls (hidden during title/rules screens) -->
+  <footer id="bottom-controls" class="hidden">
     <div id="joystick-zone" aria-label="Movement Joystick">
       <div id="joystick-ring"></div>
       <div id="joystick-knob"></div>
     </div>
 
-    <!-- Right Thumb: 2x2 Action Cluster -->
     <div id="action-cluster">
       <button class="action-btn" id="btn-clear" aria-label="Chop Nearby Tree">
         <svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-linecap="round" stroke-linejoin="round">
@@ -726,18 +1233,6 @@
   <script>
     /**
      * LUMBERBOT CHALLENGE GAME — ZERO-DEPENDENCY NATIVE WEBGL 3D + WEB AUDIO ENGINE
-     * Features:
-     * - 5 signature dimensions (Prime Earth, Cinder Wasteland, Crystal Tundra, Aether Archipelago, Overgrown Megalith)
-     * - Rival personality bots (CHOP-X9, TIMBER-02, TWIGGY-7) + live leaderboard
-     * - 4 distinct axes with bespoke 3D swing animations & special attributes:
-     *   1. Plasma Cleaver: Purple semicircle energy arc reaching 4.2 blocks in front, wide frontal cleave cone
-     *   2. Twin-Rotor Saw: Compact metallic grey full-circle rotor ring around player, fastest rapid multi-chop
-     *   3. Seismic Maul: Lightning hammer slamming into ground, AoE tree slam + stuns nearby bots for 3s
-     *   4. Chrono Hatchet: Crisp blue diagonal axe swing in front, haste burst + trims 1s off STUN cooldown per tree
-     * - Jetpack Thrust (hold THRUST to lift, release to sink back down to ground) + fast DOWN button
-     * - Procedural Web Audio SFX (4 randomized chopping sounds + electric STUN zap)
-     * - Cycling 30s -> 60s -> 90s dimension lock timer & 20s STUN pulse (5s stun)
-     * - Dimension-specific guardian birds that plant turbo-growing seeds ONLY while round time remains
      */
     (function () {
       'use strict';
@@ -775,7 +1270,7 @@
 
       try {
         // ==========================================
-        // 0. PROCEDURAL WEB AUDIO SYNTHESIZER (4 CHOP SFX + STUN SFX)
+        // 0. PROCEDURAL WEB AUDIO SYNTHESIZER
         // ==========================================
         const SoundFX = (() => {
           let ctx = null;
@@ -816,7 +1311,7 @@
             const now = c.currentTime;
 
             if (variant === 0) {
-              // Variant 1: Heavy Timber Thud
+              // Heavy Timber Thud
               const osc = c.createOscillator();
               const gain = c.createGain();
               osc.type = 'triangle';
@@ -829,56 +1324,61 @@
               osc.start(now);
               osc.stop(now + 0.17);
             } else if (variant === 1) {
-              // Variant 2: Crisp Hatchet Crack
-              const noise = c.createBufferSource();
-              noise.buffer = createNoiseBuffer(c, 0.12);
-              const filter = c.createBiquadFilter();
-              filter.type = 'bandpass';
-              filter.frequency.setValueAtTime(1150, now);
-              filter.Q.setValueAtTime(2.4, now);
-              const gain = c.createGain();
-              gain.gain.setValueAtTime(0.45, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-              noise.connect(filter);
-              filter.connect(gain);
-              gain.connect(c.destination);
-              noise.start(now);
-              noise.stop(now + 0.13);
-            } else if (variant === 2) {
-              // Variant 3: Buzzsaw Bite
+              // Crisp Hatchet Crack
               const osc = c.createOscillator();
               const gain = c.createGain();
-              osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(340, now);
-              osc.frequency.linearRampToValueAtTime(490, now + 0.05);
-              osc.frequency.exponentialRampToValueAtTime(95, now + 0.18);
-              gain.gain.setValueAtTime(0.28, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+              osc.type = 'square';
+              osc.frequency.setValueAtTime(420, now);
+              osc.frequency.exponentialRampToValueAtTime(110, now + 0.10);
+              gain.gain.setValueAtTime(0.24, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
               osc.connect(gain);
               gain.connect(c.destination);
               osc.start(now);
-              osc.stop(now + 0.20);
-            } else {
-              // Variant 4: Plasma Cleave
-              const osc1 = c.createOscillator();
-              const osc2 = c.createOscillator();
+              osc.stop(now + 0.12);
+            } else if (variant === 2) {
+              // Buzzsaw Bite
+              const osc = c.createOscillator();
               const gain = c.createGain();
-              osc1.type = 'sine';
-              osc2.type = 'square';
-              osc1.frequency.setValueAtTime(620, now);
-              osc1.frequency.exponentialRampToValueAtTime(110, now + 0.16);
-              osc2.frequency.setValueAtTime(210, now);
-              osc2.frequency.exponentialRampToValueAtTime(68, now + 0.14);
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(310, now);
+              osc.frequency.linearRampToValueAtTime(580, now + 0.06);
+              osc.frequency.exponentialRampToValueAtTime(140, now + 0.15);
               gain.gain.setValueAtTime(0.26, now);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-              osc1.connect(gain);
-              osc2.connect(gain);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+              osc.connect(gain);
               gain.connect(c.destination);
-              osc1.start(now);
-              osc2.start(now);
-              osc1.stop(now + 0.18);
-              osc2.stop(now + 0.18);
+              osc.start(now);
+              osc.stop(now + 0.17);
+            } else {
+              // Plasma Energy Cleave
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(680, now);
+              osc.frequency.exponentialRampToValueAtTime(135, now + 0.14);
+              gain.gain.setValueAtTime(0.32, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start(now);
+              osc.stop(now + 0.16);
             }
+
+            // Wood splinter transient
+            const noise = c.createBufferSource();
+            noise.buffer = createNoiseBuffer(c, 0.08);
+            const bp = c.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(1400, now);
+            const nGain = c.createGain();
+            nGain.gain.setValueAtTime(0.18, now);
+            nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            noise.connect(bp);
+            bp.connect(nGain);
+            nGain.connect(c.destination);
+            noise.start(now);
+            noise.stop(now + 0.09);
           }
 
           function playStunSound() {
@@ -891,17 +1391,13 @@
             const gain = c.createGain();
             osc.type = 'sawtooth';
             sub.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.exponentialRampToValueAtTime(120, now + 0.42);
+            sub.frequency.setValueAtTime(140, now);
+            sub.frequency.exponentialRampToValueAtTime(45, now + 0.42);
 
-            osc.frequency.setValueAtTime(980, now);
-            osc.frequency.exponentialRampToValueAtTime(190, now + 0.28);
-            osc.frequency.exponentialRampToValueAtTime(520, now + 0.42);
-
-            sub.frequency.setValueAtTime(240, now);
-            sub.frequency.exponentialRampToValueAtTime(55, now + 0.42);
-
-            gain.gain.setValueAtTime(0.36, now);
+            gain.gain.setValueAtTime(0.34, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-
             osc.connect(gain);
             sub.connect(gain);
             gain.connect(c.destination);
@@ -925,16 +1421,96 @@
             noise.stop(now + 0.23);
           }
 
+          function playCountdownTick(isGo) {
+            const c = ensureContext();
+            if (!c) return;
+            const now = c.currentTime;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = isGo ? 'sawtooth' : 'triangle';
+            if (isGo) {
+              osc.frequency.setValueAtTime(523.25, now);
+              osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.24);
+              gain.gain.setValueAtTime(0.38, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+              osc.start(now);
+              osc.stop(now + 0.35);
+            } else {
+              osc.frequency.setValueAtTime(440, now);
+              gain.gain.setValueAtTime(0.26, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+              osc.start(now);
+              osc.stop(now + 0.15);
+            }
+            osc.connect(gain);
+            gain.connect(c.destination);
+          }
+
           function toggleMute() {
             muted = !muted;
             if (!muted) ensureContext();
             return muted;
           }
 
+          function playFizzyOilSound() {
+            const c = ensureContext();
+            if (!c) return;
+            const now = c.currentTime;
+            const pop = c.createOscillator();
+            const popGain = c.createGain();
+            pop.type = 'sine';
+            pop.frequency.setValueAtTime(220, now);
+            pop.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+            popGain.gain.setValueAtTime(0.36, now);
+            popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+            pop.connect(popGain);
+            popGain.connect(c.destination);
+            pop.start(now);
+            pop.stop(now + 0.12);
+
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, idx) => {
+              const osc = c.createOscillator();
+              const g = c.createGain();
+              osc.type = 'triangle';
+              const t = now + 0.09 + idx * 0.07;
+              osc.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.24, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+              osc.connect(g);
+              g.connect(c.destination);
+              osc.start(t);
+              osc.stop(t + 0.17);
+            });
+          }
+
+          function playGameOverSound() {
+            const c = ensureContext();
+            if (!c) return;
+            const now = c.currentTime;
+            const notes = [330, 293.66, 261.63, 196];
+            notes.forEach((freq, idx) => {
+              const osc = c.createOscillator();
+              const g = c.createGain();
+              osc.type = 'sawtooth';
+              const t = now + idx * 0.16;
+              osc.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.22, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+              osc.connect(g);
+              g.connect(c.destination);
+              osc.start(t);
+              osc.stop(t + 0.25);
+            });
+          }
+
           return {
             unlock: ensureContext,
             playChop: playChopSound,
             playStun: playStunSound,
+            playCountdown: playCountdownTick,
+            playFizzyOil: playFizzyOilSound,
+            playGameOver: playGameOverSound,
             toggleMute,
             isMuted: () => muted
           };
@@ -1291,15 +1867,15 @@
         ];
 
         // ==========================================
-        // 3. LUMBERBOT AXES (WITH BESPOKE 3D SWING GRAPHICS), ABILITIES & RIVAL BOTS
+        // 3. LUMBERBOT AXES, ABILITIES & RIVAL BOTS
         // ==========================================
         const AXES = [
           {
             id: 'plasma',
             name: 'PLASMA CLEAVER',
-            color: '#c084fc',       // Purple semicircle swing
+            color: '#c084fc',
             swingType: 'plasma_semicircle',
-            reachBlocks: 4.2,       // Hits trees 4.2 blocks out in a wide frontal cone
+            reachBlocks: 4.2,
             chopCooldown: 0.36,
             speedMult: 1.0,
             doubleChance: 0.15
@@ -1307,19 +1883,19 @@
           {
             id: 'saw',
             name: 'TWIN-ROTOR SAW',
-            color: '#94a3b8',       // Metallic grey full smaller circle swing
+            color: '#94a3b8',
             swingType: 'saw_circle',
-            reachBlocks: 2.9,       // Smaller full circle radius than Plasma Cleaver
-            chopCooldown: 0.16,     // Rapid Multi-Chop fastest recovery
+            reachBlocks: 2.9,
+            chopCooldown: 0.16,
             speedMult: 1.45,
             doubleChance: 0.05
           },
           {
             id: 'maul',
             name: 'SEISMIC MAUL',
-            color: '#60a5fa',       // Lightning hammer slam to ground
+            color: '#60a5fa',
             swingType: 'maul_hammer',
-            reachBlocks: 3.8,       // AoE slam radius + stuns nearby bots for 3s
+            reachBlocks: 3.8,
             chopCooldown: 0.48,
             speedMult: 0.9,
             doubleChance: 0.25
@@ -1327,9 +1903,9 @@
           {
             id: 'chrono',
             name: 'CHRONO HATCHET',
-            color: '#38bdf8',       // Classic blue diagonal axe swing in front
+            color: '#38bdf8',
             swingType: 'chrono_slash',
-            reachBlocks: 3.4,       // Grants haste burst + trims 1s off STUN cooldown per tree
+            reachBlocks: 3.4,
             chopCooldown: 0.30,
             speedMult: 1.15,
             doubleChance: 0.20
@@ -1641,7 +2217,6 @@
         const fallingSeeds = [];
         const growingTrees = [];
 
-        // Guardian Bird state (only spawns & drops seeds while round timer > 0)
         const guardianBird = {
           active: false,
           departing: false,
@@ -1657,18 +2232,77 @@
         let currentDimIndex = 0;
         let dimensionVisitCount = 0;
 
-        // Cycling 30s -> 60s -> 90s dimension lock timer
         const LOCK_DURATIONS = [30, 60, 90];
         let lockCycleIndex = 0;
         let lockRemaining = LOCK_DURATIONS[0];
         let shiftUnlocked = false;
 
-        // Stun ability state (20s cooldown, 5s stun duration)
         const STUN_COOLDOWN_MAX = 20.0;
         const STUN_DURATION = 5.0;
         let stunCooldownRemaining = 0.0;
 
-        // Player state
+        let gameStateMode = 'title'; // 'title' | 'rules' | 'countdown' | 'playing' | 'round_summary' | 'gameover'
+        let countdownTimer = 0.0;
+        let lastCountdownBeep = 0;
+        let fizzyOilTimer = 0.0;
+        let roundNumber = 1;
+        let runWins = 0;
+        let runLosses = 0;
+        const MAX_STRIKE_LOSSES = 3;
+        let lastRecordedTimestamp = 0;
+
+        const STORAGE_KEY_SCORES = 'lumberbot_top5_rounds_v1';
+        const STORAGE_KEY_CAREER = 'lumberbot_career_wl_v1';
+
+        function loadTop5Scores() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY_SCORES);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed.slice(0, 5) : [];
+          } catch (_) {
+            return [];
+          }
+        }
+
+        function saveRoundToTop5(roundTrees, totalRunTrees, roundsLasted) {
+          if (roundTrees <= 0) return loadTop5Scores();
+          const list = loadTop5Scores();
+          const ts = Date.now();
+          lastRecordedTimestamp = ts;
+          list.push({
+            roundTrees,
+            totalRunTrees,
+            roundsLasted,
+            ts
+          });
+          list.sort((a, b) => (b.roundTrees - a.roundTrees) || (b.totalRunTrees - a.totalRunTrees));
+          const top5 = list.slice(0, 5);
+          try {
+            localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(top5));
+          } catch (_) {}
+          return top5;
+        }
+
+        function loadCareerWL() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY_CAREER);
+            const parsed = raw ? JSON.parse(raw) : { wins: 0, losses: 0 };
+            return { wins: Number(parsed.wins) || 0, losses: Number(parsed.losses) || 0 };
+          } catch (_) {
+            return { wins: 0, losses: 0 };
+          }
+        }
+
+        function updateCareerWL(addWin, addLoss) {
+          const cur = loadCareerWL();
+          cur.wins += addWin;
+          cur.losses += addLoss;
+          try {
+            localStorage.setItem(STORAGE_KEY_CAREER, JSON.stringify(cur));
+          } catch (_) {}
+          return cur;
+        }
+
         let playerAxeIndex = 0;
         let playerAbilityIndex = 0;
         const player = {
@@ -1689,7 +2323,18 @@
           totalScore: 0
         };
 
-        // Rival Lumberbots
+        const demoBot = {
+          pos: [0, 2.55, 0],
+          yaw: 0,
+          axeIndex: 0,
+          swingTimer: 0,
+          swingDuration: 0.32,
+          chopCooldown: 0.35,
+          targetNode: null,
+          spawnTimer: 0.25,
+          orbitAngle: 0
+        };
+
         const rivalBots = BOT_PRESETS.map((preset, idx) => ({
           ...preset,
           pos: [(idx - 1) * 7, 8, -6],
@@ -1743,16 +2388,318 @@
           btnThrust: document.getElementById('btn-thrust'),
           thrustLabel: document.getElementById('thrust-label'),
           btnCam: document.getElementById('btn-cam'),
-          lookHint: document.getElementById('look-hint')
+          lookHint: document.getElementById('look-hint'),
+          fizzyPill: document.getElementById('fizzy-pill'),
+          fizzyTimerText: document.getElementById('fizzy-timer-text'),
+          hudWins: document.getElementById('hud-wins'),
+          hudLosses: document.getElementById('hud-losses'),
+          hudRound: document.getElementById('hud-round'),
+          topHud: document.getElementById('top-hud'),
+          bottomControls: document.getElementById('bottom-controls'),
+          countdownOverlay: document.getElementById('countdown-overlay'),
+          countdownText: document.getElementById('countdown-text'),
+          titleScreen: document.getElementById('title-screen'),
+          btnStartGame: document.getElementById('btn-start-game'),
+          rulesModal: document.getElementById('rules-modal'),
+          btnRulesContinue: document.getElementById('btn-rules-continue'),
+          titleAxeGrid: document.getElementById('title-axe-grid'),
+          roundModal: document.getElementById('round-modal'),
+          rmKicker: document.getElementById('rm-kicker'),
+          rmHeading: document.getElementById('rm-heading'),
+          rmFizzyBox: document.getElementById('rm-fizzy-box'),
+          rmStrikeBox: document.getElementById('rm-strike-box'),
+          rmStrikeCount: document.getElementById('rm-strike-count'),
+          rmRoundTrees: document.getElementById('rm-round-trees'),
+          rmTotalTrees: document.getElementById('rm-total-trees'),
+          rmWins: document.getElementById('rm-wins'),
+          rmLosses: document.getElementById('rm-losses'),
+          rmStandings: document.getElementById('rm-standings'),
+          btnNextRound: document.getElementById('btn-next-round'),
+          gameoverScreen: document.getElementById('gameover-screen'),
+          goTotalTrees: document.getElementById('go-total-trees'),
+          goRoundsLasted: document.getElementById('go-rounds-lasted'),
+          goWins: document.getElementById('go-wins'),
+          goLosses: document.getElementById('go-losses'),
+          goHsBody: document.getElementById('go-hs-body'),
+          btnPlayAgain: document.getElementById('btn-play-again')
         };
 
-        let toastTimer = null;
+        let toastTimeout = null;
         function showToast(msg) {
           if (!dom.statusToast) return;
           dom.statusToast.textContent = msg;
           dom.statusToast.classList.add('show');
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => dom.statusToast.classList.remove('show'), 2400);
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => dom.statusToast.classList.remove('show'), 2200);
+        }
+
+        function setGameplayHudVisible(visible) {
+          if (dom.topHud) dom.topHud.classList.toggle('hidden', !visible);
+          if (dom.bottomControls) dom.bottomControls.classList.toggle('hidden', !visible);
+          if (dom.lookHint) dom.lookHint.classList.toggle('hidden', !visible);
+        }
+
+        function updateRunRecordHUD() {
+          if (dom.hudWins) dom.hudWins.textContent = `${runWins}W`;
+          if (dom.hudLosses) dom.hudLosses.textContent = `${runLosses}/${MAX_STRIKE_LOSSES}L`;
+          if (dom.hudRound) dom.hudRound.textContent = `RND ${roundNumber}`;
+        }
+
+        function renderTop5Tables() {
+          const scores = loadTop5Scores();
+          const rowsHtml = scores.length === 0
+            ? `<tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:8px 0;">No rounds recorded yet — chop to claim #1!</td></tr>`
+            : scores.map((entry, idx) => {
+                const isNew = entry.ts === lastRecordedTimestamp && lastRecordedTimestamp > 0;
+                return `
+                  <tr class="${isNew ? 'hs-new' : ''}">
+                    <td>#${idx + 1}</td>
+                    <td>🌲 ${entry.roundTrees}${isNew ? '<span class="new-badge">NEW</span>' : ''}</td>
+                    <td>${entry.totalRunTrees}</td>
+                    <td>${entry.roundsLasted}</td>
+                  </tr>
+                `;
+              }).join('');
+          if (dom.goHsBody) dom.goHsBody.innerHTML = rowsHtml;
+        }
+
+        function syncTitleAxeSelection() {
+          if (!dom.titleAxeGrid) return;
+          const cards = dom.titleAxeGrid.querySelectorAll('.axe-card');
+          cards.forEach((c) => {
+            const idx = Number(c.getAttribute('data-axe-idx'));
+            c.classList.toggle('selected', idx === playerAxeIndex);
+          });
+        }
+
+        function setupDemoScene() {
+          gameStateMode = 'title';
+          setGameplayHudVisible(false);
+          const dim = DIMENSIONS[0];
+          currentDimIndex = 0;
+          const rand = mulberry32(1337);
+
+          heightMap.clear();
+          validGroundCoords = [];
+          floraNodes = [];
+          standingTreeCount = 0;
+          worldVoxelCount = 0;
+          fallingSeeds.length = 0;
+          growingTrees.length = 0;
+          burstCubes.length = 0;
+          stunRings.length = 0;
+          seismicSlams.length = 0;
+          guardianBird.active = false;
+
+          const paletteRgb = dim.terrainColors.map(hexToRgb);
+          const DEMO_RADIUS = 10;
+
+          for (let x = -DEMO_RADIUS; x <= DEMO_RADIUS; x++) {
+            for (let z = -DEMO_RADIUS; z <= DEMO_RADIUS; z++) {
+              if (Math.hypot(x, z) > DEMO_RADIUS + 0.4) continue;
+              const topY = 2;
+              heightMap.set(`${x},${z}`, topY);
+              validGroundCoords.push({ x, topY, z });
+              const cIdx = Math.abs(x + z) % 4;
+              writeVoxel(worldInstanceData, worldVoxelCount++, x, topY, z, 1, 1, 1, paletteRgb[cIdx], 0);
+              writeVoxel(worldInstanceData, worldVoxelCount++, x, topY - 1, z, 1, 1, 1, paletteRgb[0], 0);
+            }
+          }
+          terrainVoxelCount = worldVoxelCount;
+
+          // Ambient particles for demo meadow
+          const pRgb = hexToRgb(dim.particleColor);
+          for (let i = 0; i < AMBIENT_PARTICLE_COUNT; i++) {
+            const o = i * 7;
+            particleData[o] = (Math.random() - 0.5) * 32;
+            particleData[o + 1] = Math.random() * 14;
+            particleData[o + 2] = (Math.random() - 0.5) * 32;
+            particleData[o + 3] = pRgb[0];
+            particleData[o + 4] = pRgb[1];
+            particleData[o + 5] = pRgb[2];
+            particleData[o + 6] = dim.particleSize;
+            particleSeeds[i] = Math.random() * Math.PI * 2;
+          }
+
+          for (let i = 0; i < 10; i++) {
+            const cell = validGroundCoords[Math.floor(rand() * validGroundCoords.length)];
+            if (Math.hypot(cell.x, cell.z) > 1.8) {
+              const node = createFloraNodeAt(dim, cell.x, cell.topY, cell.z, rand, 0.15);
+              if (node) growingTrees.push(node);
+            }
+          }
+
+          demoBot.pos = [0, 2.55, 0];
+          demoBot.yaw = 0;
+          demoBot.targetNode = null;
+          demoBot.swingTimer = 0;
+          worldBufferDirty = true;
+
+          renderTop5Tables();
+          syncTitleAxeSelection();
+          if (dom.titleScreen) dom.titleScreen.classList.remove('hidden');
+          if (dom.rulesModal) dom.rulesModal.classList.add('hidden');
+          if (dom.roundModal) dom.roundModal.classList.add('hidden');
+          if (dom.gameoverScreen) dom.gameoverScreen.classList.add('hidden');
+          if (dom.countdownOverlay) dom.countdownOverlay.classList.add('hidden');
+        }
+
+        function updateDemoScene(dt) {
+          const dim = DIMENSIONS[0];
+          demoBot.orbitAngle += dt * 0.42;
+
+          demoBot.spawnTimer -= dt;
+          if (demoBot.spawnTimer <= 0 && standingTreeCount < 14 && validGroundCoords.length > 0) {
+            demoBot.spawnTimer = 0.65;
+            if (worldVoxelCount > MAX_WORLD_VOXELS - 200) compactWorldVoxelBuffer();
+            const cell = validGroundCoords[Math.floor(Math.random() * validGroundCoords.length)];
+            if (Math.hypot(cell.x - demoBot.pos[0], cell.z - demoBot.pos[2]) > 2.2) {
+              const node = createFloraNodeAt(dim, cell.x, cell.topY, cell.z, Math.random, 0.1);
+              if (node) growingTrees.push(node);
+            }
+          }
+
+          for (let i = growingTrees.length - 1; i >= 0; i--) {
+            const node = growingTrees[i];
+            if (node.cleared) {
+              growingTrees.splice(i, 1);
+              continue;
+            }
+            node.growProgress = Math.min(1.0, node.growProgress + dt * 1.4);
+            const p = node.growProgress;
+            const scale = (1 - Math.pow(1 - p, 3)) * (1 + Math.sin(p * Math.PI) * 0.18);
+            for (let b = 0; b < node.blocks.length; b++) {
+              const blk = node.blocks[b];
+              const o = blk.index * STRIDE_FLOATS;
+              const yOffset = blk.baseY - (node.y - 0.5);
+              worldInstanceData[o + 1] = (node.y - 0.5) + yOffset * scale;
+              worldInstanceData[o + 3] = blk.baseSx * scale;
+              worldInstanceData[o + 4] = blk.baseSy * scale;
+              worldInstanceData[o + 5] = blk.baseSz * scale;
+            }
+            worldBufferDirty = true;
+            if (node.growProgress >= 1.0) growingTrees.splice(i, 1);
+          }
+
+          if (demoBot.swingTimer > 0) demoBot.swingTimer = Math.max(0, demoBot.swingTimer - dt);
+
+          if (!demoBot.targetNode || demoBot.targetNode.cleared) {
+            let best = null;
+            let bestDist = Infinity;
+            for (let i = 0; i < floraNodes.length; i++) {
+              const n = floraNodes[i];
+              if (n.cleared) continue;
+              const d = Math.hypot(n.x - demoBot.pos[0], n.z - demoBot.pos[2]);
+              if (d < bestDist) {
+                bestDist = d;
+                best = n;
+              }
+            }
+            demoBot.targetNode = best;
+          }
+
+          if (demoBot.targetNode) {
+            const dx = demoBot.targetNode.x - demoBot.pos[0];
+            const dz = demoBot.targetNode.z - demoBot.pos[2];
+            const dist = Math.hypot(dx, dz);
+            if (dist > 0.05) demoBot.yaw = Math.atan2(-dx, -dz);
+
+            if (dist > 1.8) {
+              demoBot.pos[0] += (dx / dist) * 5.8 * dt;
+              demoBot.pos[2] += (dz / dist) * 5.8 * dt;
+            } else {
+              demoBot.chopCooldown -= dt;
+              if (demoBot.chopCooldown <= 0) {
+                const activeAxe = AXES[playerAxeIndex];
+                demoBot.swingDuration = activeAxe.chopCooldown;
+                demoBot.swingTimer = activeAxe.chopCooldown;
+                demoBot.chopCooldown = 0.42;
+                chopTreeNode(demoBot.targetNode);
+                demoBot.targetNode = null;
+              }
+            }
+          }
+        }
+
+        function openRulesPopup() {
+          SoundFX.unlock();
+          gameStateMode = 'rules';
+          syncTitleAxeSelection();
+          if (dom.titleScreen) dom.titleScreen.classList.add('hidden');
+          if (dom.rulesModal) dom.rulesModal.classList.remove('hidden');
+        }
+
+        function startCountdownSequence() {
+          SoundFX.unlock();
+          roundNumber = 1;
+          runWins = 0;
+          runLosses = 0;
+          fizzyOilTimer = 0;
+          stunCooldownRemaining = 0;
+          lockCycleIndex = 0;
+          dimensionVisitCount = 0;
+          currentDimIndex = 0;
+          player.totalScore = 0;
+          player.dimScore = 0;
+          rivalBots.forEach((b) => { b.totalScore = 0; b.dimScore = 0; });
+
+          if (dom.titleScreen) dom.titleScreen.classList.add('hidden');
+          if (dom.rulesModal) dom.rulesModal.classList.add('hidden');
+          if (dom.roundModal) dom.roundModal.classList.add('hidden');
+          if (dom.gameoverScreen) dom.gameoverScreen.classList.add('hidden');
+
+          setGameplayHudVisible(true);
+          updateLoadoutHUD();
+          updateRunRecordHUD();
+          buildDimension(0);
+
+          gameStateMode = 'countdown';
+          countdownTimer = 3.65;
+          lastCountdownBeep = 4;
+          if (dom.countdownOverlay) dom.countdownOverlay.classList.remove('hidden');
+          if (dom.countdownText) {
+            dom.countdownText.classList.remove('chop-go');
+            dom.countdownText.textContent = '3';
+          }
+        }
+
+        function updateCountdown(dt) {
+          if (gameStateMode !== 'countdown') return;
+          countdownTimer -= dt;
+
+          if (countdownTimer > 0.65) {
+            const countNum = Math.ceil(countdownTimer - 0.65);
+            if (countNum !== lastCountdownBeep && countNum >= 1 && countNum <= 3) {
+              lastCountdownBeep = countNum;
+              SoundFX.playCountdown(false);
+              if (dom.countdownText) {
+                dom.countdownText.classList.remove('chop-go');
+                dom.countdownText.textContent = String(countNum);
+                dom.countdownText.style.transform = 'scale(1.24)';
+                setTimeout(() => {
+                  if (dom.countdownText) dom.countdownText.style.transform = 'scale(1)';
+                }, 90);
+              }
+            }
+          } else if (countdownTimer > 0) {
+            if (lastCountdownBeep !== 0) {
+              lastCountdownBeep = 0;
+              SoundFX.playCountdown(true);
+              SoundFX.playChop();
+              if (dom.countdownText) {
+                dom.countdownText.classList.add('chop-go');
+                dom.countdownText.textContent = 'CHOP!!!';
+                dom.countdownText.style.transform = 'scale(1.28)';
+                setTimeout(() => {
+                  if (dom.countdownText) dom.countdownText.style.transform = 'scale(1)';
+                }, 110);
+              }
+            }
+          } else {
+            if (dom.countdownOverlay) dom.countdownOverlay.classList.add('hidden');
+            gameStateMode = 'playing';
+            showToast('ROUND 1 START! CHOP MORE TREES THAN THE BOTS!');
+          }
         }
 
         function updateTreeCountBadge() {
@@ -1937,7 +2884,7 @@
         }
 
         function summonGuardianBird() {
-          if (guardianBird.active || shiftUnlocked || lockRemaining <= 0) return;
+          if (guardianBird.active || shiftUnlocked || lockRemaining <= 0 || gameStateMode !== 'playing') return;
           const dim = DIMENSIONS[currentDimIndex];
           guardianBird.active = true;
           guardianBird.departing = false;
@@ -1968,6 +2915,7 @@
           updateTreeCountBadge();
 
           if (
+            gameStateMode === 'playing' &&
             standingTreeCount === 0 &&
             fallingSeeds.length === 0 &&
             growingTrees.length === 0 &&
@@ -2100,36 +3048,104 @@
         }
 
         // ==========================================
-        // 7. PLAYER ACTIONS: BESPOKE 4-AXE CHOP, STUN & TIMED SHIFT
+        // 7. PLAYER ACTIONS: BESPOKE 4-AXE CHOP, STUN & ROUND COMPLETION
         // ==========================================
         currentStage = 'initControls';
         let isShifting = false;
 
-        function attemptDimensionShift() {
-          SoundFX.unlock();
-          if (!shiftUnlocked) {
-            const secs = Math.ceil(lockRemaining);
-            showToast(`DIMENSION LOCKED • ${secs}s REMAINING`);
+        function evaluateRoundCompletion() {
+          if (gameStateMode !== 'playing') return;
+
+          saveRoundToTop5(player.dimScore, player.totalScore, roundNumber);
+
+          const standings = [
+            { id: 'player', name: 'YOU', score: player.dimScore, color: '#38bdf8' },
+            ...rivalBots.map((b) => ({ id: b.id, name: b.name, score: b.dimScore, color: b.bodyColor }))
+          ].sort((a, b) => b.score - a.score);
+
+          const playerRank = standings.findIndex((s) => s.id === 'player') + 1;
+          const isFirstPlace = standings[0].score === player.dimScore && player.dimScore > 0
+            ? true
+            : playerRank === 1;
+          const isLastPlace = playerRank === standings.length && standings[standings.length - 1].score === player.dimScore;
+
+          if (isFirstPlace) {
+            runWins++;
+            updateCareerWL(1, 0);
+            fizzyOilTimer = 20.0;
+            SoundFX.playFizzyOil();
+          } else if (isLastPlace) {
+            runLosses++;
+            updateCareerWL(0, 1);
+          }
+
+          updateRunRecordHUD();
+          renderTop5Tables();
+
+          if (dom.rmStandings) {
+            dom.rmStandings.innerHTML = standings.map((s, idx) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 6px;border-radius:7px;${s.id === 'player' ? 'background:rgba(56,189,248,0.22);font-weight:900;' : ''}">
+                <span>#${idx + 1} <span style="color:${s.color};">●</span> ${s.name}</span>
+                <span style="color:#fde047;">🌲 ${s.score}</span>
+              </div>
+            `).join('');
+          }
+
+          if (runLosses >= MAX_STRIKE_LOSSES) {
+            gameStateMode = 'gameover';
+            SoundFX.playGameOver();
+            if (dom.goTotalTrees) dom.goTotalTrees.textContent = String(player.totalScore);
+            if (dom.goRoundsLasted) dom.goRoundsLasted.textContent = String(roundNumber);
+            if (dom.goWins) dom.goWins.textContent = String(runWins);
+            if (dom.goLosses) dom.goLosses.textContent = `${runLosses} / ${MAX_STRIKE_LOSSES}`;
+            if (dom.gameoverScreen) dom.gameoverScreen.classList.remove('hidden');
             return;
           }
+
+          gameStateMode = 'round_summary';
+          if (dom.rmKicker) dom.rmKicker.textContent = `ROUND ${roundNumber} • ${DIMENSIONS[currentDimIndex].name}`;
+          if (dom.rmHeading) {
+            dom.rmHeading.textContent = isFirstPlace
+              ? '🏆 1ST PLACE VICTORY!'
+              : isLastPlace
+                ? '💀 LAST PLACE FINISH!'
+                : `#${playerRank} PLACE FINISH`;
+          }
+          if (dom.rmFizzyBox) dom.rmFizzyBox.classList.toggle('hidden', !isFirstPlace);
+          if (dom.rmStrikeBox) dom.rmStrikeBox.classList.toggle('hidden', !isLastPlace);
+          if (dom.rmStrikeCount) dom.rmStrikeCount.textContent = String(runLosses);
+
+          if (dom.rmRoundTrees) dom.rmRoundTrees.textContent = String(player.dimScore);
+          if (dom.rmTotalTrees) dom.rmTotalTrees.textContent = String(player.totalScore);
+          if (dom.rmWins) dom.rmWins.textContent = String(runWins);
+          if (dom.rmLosses) dom.rmLosses.textContent = `${runLosses} / ${MAX_STRIKE_LOSSES}`;
+
+          if (dom.roundModal) dom.roundModal.classList.remove('hidden');
+        }
+
+        function advanceToNextRound() {
+          SoundFX.unlock();
           if (isShifting) return;
           isShifting = true;
 
-          const standings = [
-            { name: 'YOU', score: player.dimScore },
-            ...rivalBots.map((b) => ({ name: b.name, score: b.dimScore }))
-          ].sort((a, b) => b.score - a.score);
-
+          if (dom.roundModal) dom.roundModal.classList.add('hidden');
           dom.warpOverlay.classList.add('active');
           currentFov = 88;
 
           setTimeout(() => {
+            roundNumber++;
             dimensionVisitCount++;
             currentDimIndex = (currentDimIndex + 1) % DIMENSIONS.length;
             lockCycleIndex = (lockCycleIndex + 1) % LOCK_DURATIONS.length;
+            gameStateMode = 'playing';
+            updateRunRecordHUD();
             buildDimension(currentDimIndex);
             const dim = DIMENSIONS[currentDimIndex];
-            showToast(`${standings[0].name} WON PREV DIM! → ${dim.name} (${LOCK_DURATIONS[lockCycleIndex]}s LOCK)`);
+            if (fizzyOilTimer > 0) {
+              showToast(`🍾 FIZZY OIL 2X SPEED ACTIVE! → ${dim.name}`);
+            } else {
+              showToast(`ROUND ${roundNumber}: ${dim.name} (${LOCK_DURATIONS[lockCycleIndex]}s LOCK)`);
+            }
           }, 95);
 
           setTimeout(() => {
@@ -2138,52 +3154,61 @@
           }, 230);
         }
 
+        function attemptDimensionShift() {
+          SoundFX.unlock();
+          if (gameStateMode !== 'playing') return;
+          if (!shiftUnlocked) {
+            const secs = Math.ceil(lockRemaining);
+            showToast(`DIMENSION LOCKED • ${secs}s REMAINING`);
+            return;
+          }
+          evaluateRoundCompletion();
+        }
+
         function playerChopTrees() {
           SoundFX.unlock();
+          if (gameStateMode !== 'playing') return;
           if (player.chopRecovery > 0) return;
 
           const axe = AXES[playerAxeIndex];
           const abil = ABILITIES[playerAbilityIndex];
-          player.swingDuration = axe.chopCooldown;
-          player.swingTimer = axe.chopCooldown;
-          player.chopRecovery = axe.chopCooldown * 0.65;
+          const fizzyChopMult = fizzyOilTimer > 0 ? 0.5 : 1.0;
+          player.swingDuration = axe.chopCooldown * fizzyChopMult;
+          player.swingTimer = axe.chopCooldown * fizzyChopMult;
+          player.chopRecovery = axe.chopCooldown * 0.65 * fizzyChopMult;
+          SoundFX.playChop();
 
           const fwdX = -Math.sin(player.yaw);
           const fwdZ = -Math.cos(player.yaw);
-          const effectiveReach = axe.reachBlocks + abil.reachAdd;
+          const reach = axe.reachBlocks + abil.reachAdd;
 
-          // Seismic Maul: slams ground in front, triggers expanding shockwave + stuns nearby bots for 3s
           if (axe.id === 'maul') {
-            const impactX = player.pos[0] + fwdX * 1.9;
-            const impactZ = player.pos[2] + fwdZ * 1.9;
-            const groundY = getSurfaceYAt(impactX, impactZ);
-            const impactY = groundY !== null ? groundY : player.pos[1];
-
+            const slamX = player.pos[0] + fwdX * 1.8;
+            const slamZ = player.pos[2] + fwdZ * 1.8;
+            const groundY = getSurfaceYAt(slamX, slamZ);
             seismicSlams.push({
-              x: impactX,
-              y: impactY + 0.15,
-              z: impactZ,
-              maxRadius: effectiveReach,
+              x: slamX,
+              y: (groundY !== null ? groundY : player.pos[1]) + 0.18,
+              z: slamZ,
+              maxRadius: reach,
               life: 0.42,
               maxLife: 0.42
             });
 
-            // Stun rival bots within the Seismic Maul blast radius for 3 seconds
-            let maulStunCount = 0;
+            let stunnedAny = 0;
             rivalBots.forEach((bot) => {
-              const d = Math.hypot(bot.pos[0] - impactX, bot.pos[2] - impactZ);
-              if (d <= effectiveReach + 0.8) {
+              const dBot = Math.hypot(bot.pos[0] - slamX, bot.pos[2] - slamZ);
+              if (dBot <= reach + 1.2) {
                 bot.stunTimer = Math.max(bot.stunTimer, 3.0);
-                maulStunCount++;
+                stunnedAny++;
               }
             });
-            if (maulStunCount > 0) {
+            if (stunnedAny > 0) {
+              showToast(`⚡ SEISMIC SLAM STUNNED ${stunnedAny} BOT${stunnedAny > 1 ? 'S' : ''} (3s)!`);
               renderLeaderboard();
-              showToast(`⚡ SEISMIC SLAM STUNNED ${maulStunCount} BOT(S) FOR 3s!`);
             }
           }
 
-          // Gather tree candidates matching each axe's geometric swing pattern
           const candidates = [];
           for (let i = 0; i < floraNodes.length; i++) {
             const node = floraNodes[i];
@@ -2191,51 +3216,27 @@
 
             const dx = node.x - player.pos[0];
             const dz = node.z - player.pos[2];
-            const dist = Math.hypot(dx, dz);
-            if (Math.abs(node.y - player.pos[1]) > 6.2) continue;
+            const horizDist = Math.hypot(dx, dz);
+            const vertDist = Math.abs(node.y - player.pos[1]);
 
-            if (axe.id === 'plasma') {
-              // Wide frontal semicircle arc out to effectiveReach blocks
-              const dot = dist > 0.01 ? ((dx / dist) * fwdX + (dz / dist) * fwdZ) : 1;
-              if (dist <= effectiveReach && dot >= -0.05) {
-                candidates.push({ node, d: dist });
-              }
-            } else if (axe.id === 'saw') {
-              // Full 360-degree smaller circle around the player
-              if (dist <= effectiveReach) {
-                candidates.push({ node, d: dist });
-              }
-            } else if (axe.id === 'maul') {
-              // AoE radius centered on ground hammer impact point
-              const impactX = player.pos[0] + fwdX * 1.9;
-              const impactZ = player.pos[2] + fwdZ * 1.9;
-              const impactDist = Math.hypot(node.x - impactX, node.z - impactZ);
-              if (impactDist <= effectiveReach) {
-                candidates.push({ node, d: impactDist });
-              }
-            } else {
-              // Chrono Hatchet: crisp frontal slash cone
-              const dot = dist > 0.01 ? ((dx / dist) * fwdX + (dz / dist) * fwdZ) : 1;
-              if (dist <= effectiveReach && dot >= 0.25) {
-                candidates.push({ node, d: dist });
+            if (horizDist <= reach && vertDist <= 4.8) {
+              const dot = horizDist > 0.01 ? ((dx / horizDist) * fwdX + (dz / horizDist) * fwdZ) : 1;
+              if (axe.id === 'saw' || axe.id === 'maul') {
+                candidates.push({ node, dist: horizDist });
+              } else if (axe.id === 'plasma') {
+                if (dot > 0.0 || horizDist < 1.8) candidates.push({ node, dist: horizDist });
+              } else {
+                if (dot > 0.28 || horizDist < 1.6) candidates.push({ node, dist: horizDist });
               }
             }
           }
 
-          if (candidates.length === 0) {
-            if (axe.id !== 'maul') {
-              showToast('Release thrust to land near a tree to chop');
-            }
-            return;
-          }
+          if (candidates.length === 0) return;
+          candidates.sort((a, b) => a.dist - b.dist);
 
-          SoundFX.playChop();
-          candidates.sort((a, b) => a.d - b.d);
-
-          // Determine max trees felled per swing
           let maxTargets = 1;
-          if (axe.id === 'plasma') maxTargets = 3; // Wide Cleave Arc slices clusters
-          else if (axe.id === 'maul') maxTargets = 3; // Ground shockwave AoE
+          if (axe.id === 'plasma') maxTargets = 3;
+          else if (axe.id === 'maul') maxTargets = 3;
           else if (abil.id === 'cleave') maxTargets = 2;
 
           let treesCut = 0;
@@ -2244,7 +3245,6 @@
             treesCut++;
           }
 
-          // Chrono Hatchet special attribute: Haste burst + trims 1s off STUN cooldown per tree felled
           if (axe.id === 'chrono' && treesCut > 0) {
             player.hasteTimer = 2.6;
             if (stunCooldownRemaining > 0) {
@@ -2265,6 +3265,7 @@
 
         function triggerStunPulse() {
           SoundFX.unlock();
+          if (gameStateMode !== 'playing') return;
           if (stunCooldownRemaining > 0) {
             showToast(`STUN RECHARGING (${Math.ceil(stunCooldownRemaining)}s)`);
             return;
@@ -2324,7 +3325,7 @@
         }
 
         // ==========================================
-        // 8. MULTI-TOUCH & KEYBOARD CONTROLS (JETPACK THRUST + DOWN)
+        // 8. MULTI-TOUCH & KEYBOARD CONTROLS
         // ==========================================
         const input = {
           moveX: 0,
@@ -2523,6 +3524,36 @@
         bindHoldButton(dom.loadoutBtn, () => cyclePlayerLoadout());
         bindHoldButton(dom.btnRandLoadout, () => randomizePlayerLoadout());
 
+        // Step 1 -> Step 2 -> Step 3 Start Flow & Modal Buttons
+        if (dom.btnStartGame) {
+          dom.btnStartGame.addEventListener('click', () => openRulesPopup());
+        }
+        if (dom.btnRulesContinue) {
+          dom.btnRulesContinue.addEventListener('click', () => startCountdownSequence());
+        }
+        if (dom.btnNextRound) {
+          dom.btnNextRound.addEventListener('click', () => advanceToNextRound());
+        }
+        if (dom.btnPlayAgain) {
+          dom.btnPlayAgain.addEventListener('click', () => {
+            SoundFX.unlock();
+            setupDemoScene();
+          });
+        }
+        if (dom.titleAxeGrid) {
+          dom.titleAxeGrid.querySelectorAll('.axe-card').forEach((card) => {
+            card.addEventListener('click', () => {
+              SoundFX.unlock();
+              const idx = Number(card.getAttribute('data-axe-idx'));
+              if (!Number.isNaN(idx)) {
+                playerAxeIndex = idx;
+                syncTitleAxeSelection();
+                updateLoadoutHUD();
+              }
+            });
+          });
+        }
+
         bindHoldButton(dom.btnSound, () => {
           const isMuted = SoundFX.toggleMute();
           if (dom.soundIcon) dom.soundIcon.textContent = isMuted ? '🔇' : '🔊';
@@ -2715,7 +3746,7 @@
         }
 
         // ==========================================
-        // 10. PHYSICS (THRUST + GRAVITY SINK), RIVAL BOT AI & TIMERS
+        // 10. PHYSICS, RIVAL BOT AI & TIMERS
         // ==========================================
         function pickBotTarget(bot) {
           let best = null;
@@ -2815,6 +3846,20 @@
         }
 
         function updateTimers(dt) {
+          if (gameStateMode !== 'playing') return;
+
+          if (fizzyOilTimer > 0) {
+            fizzyOilTimer = Math.max(0, fizzyOilTimer - dt);
+            if (dom.fizzyPill) dom.fizzyPill.classList.add('active');
+            if (dom.fizzyTimerText) dom.fizzyTimerText.textContent = `FIZZY OIL 2X: ${fizzyOilTimer.toFixed(1)}s`;
+            if (fizzyOilTimer === 0) {
+              if (dom.fizzyPill) dom.fizzyPill.classList.remove('active');
+              showToast('🍾 Fizzy Oil boost wore off!');
+            }
+          } else if (dom.fizzyPill) {
+            dom.fizzyPill.classList.remove('active');
+          }
+
           if (!shiftUnlocked) {
             lockRemaining = Math.max(0, lockRemaining - dt);
             const totalSecs = Math.ceil(lockRemaining);
@@ -2827,8 +3872,8 @@
               shiftUnlocked = true;
               if (dom.shiftLockBtn) dom.shiftLockBtn.classList.add('unlocked');
               if (dom.shiftLockIcon) dom.shiftLockIcon.textContent = '🌀';
-              if (dom.shiftLockText) dom.shiftLockText.textContent = 'SHIFT READY!';
-              showToast('🌀 TIME UP! TAP SHIFT READY TO WARP');
+              if (dom.shiftLockText) dom.shiftLockText.textContent = 'FINISH ROUND!';
+              showToast('🌀 TIME UP! TAP FINISH ROUND FOR RESULTS!');
             }
           }
 
@@ -2843,6 +3888,7 @@
         }
 
         function updatePhysics(dt) {
+          if (gameStateMode !== 'playing') return;
           const dim = DIMENSIONS[currentDimIndex];
           const abil = ABILITIES[playerAbilityIndex];
           if (player.swingTimer > 0) player.swingTimer = Math.max(0, player.swingTimer - dt);
@@ -2868,8 +3914,9 @@
           const wishZ = rightZ * ix + forwardZ * (-iz);
 
           const hasteMult = player.hasteTimer > 0 ? 1.32 : 1.0;
+          const fizzyMult = fizzyOilTimer > 0 ? 2.0 : 1.0;
           const baseSpeed = !player.onGround ? 10.6 : 7.8;
-          const moveSpeed = baseSpeed * abil.speedBonus * hasteMult;
+          const moveSpeed = baseSpeed * abil.speedBonus * hasteMult * fizzyMult;
           const accel = player.onGround ? (1.0 - dim.friction) * 9.5 : 4.2;
 
           if (len > 0.01) {
@@ -2889,7 +3936,6 @@
             player.vel[2] += dim.windZ * dt * 1.4;
           }
 
-          // Jetpack Thrust when held -> Gravity Sink when released so player lands back down to chop
           if (input.thrustHeld) {
             const maxClimb = 9.2 * abil.speedBonus;
             const thrustAccel = 26.0 * abil.speedBonus;
@@ -3023,18 +4069,11 @@
           return dynIdx;
         }
 
-        /**
-         * Renders bespoke 3D swing animations for each of the 4 axes:
-         * 1. Plasma Cleaver: Glowing purple semicircle energy arc out to its exact hit blocks in front
-         * 2. Twin-Rotor Saw: Full smaller metallic grey circle spinning around the player
-         * 3. Seismic Maul: Lightning hammer slamming down to the ground in front
-         * 4. Chrono Hatchet: Crisp electric-blue diagonal axe swing in front
-         */
         function drawAxeSwingEffect(dynIdx, entity, axe, reachBlocks, bob) {
           if (entity.swingTimer <= 0 || dynIdx + 24 >= MAX_DYN_VOXELS) return dynIdx;
 
           const dur = Math.max(0.05, entity.swingDuration || axe.chopCooldown || 0.32);
-          const progress = 1.0 - Math.min(1.0, entity.swingTimer / dur); // 0 -> 1
+          const progress = 1.0 - Math.min(1.0, entity.swingTimer / dur);
           const px = entity.pos[0];
           const py = entity.pos[1] + bob;
           const pz = entity.pos[2];
@@ -3046,12 +4085,11 @@
           const rightZ = -Math.sin(yaw);
 
           if (axe.swingType === 'plasma_semicircle') {
-            // Purple semicircle swing in front of player extending out to exact hit block radius
             const purpleBright = [0.78, 0.35, 0.99];
             const purpleCore = [0.93, 0.72, 1.0];
             const outerRadius = reachBlocks;
             const innerRadius = Math.max(1.2, reachBlocks * 0.58);
-            const sweepHead = -Math.PI * 0.5 + progress * Math.PI; // -90 deg to +90 deg frontal semicircle
+            const sweepHead = -Math.PI * 0.5 + progress * Math.PI;
 
             const segments = 11;
             for (let i = 0; i < segments; i++) {
@@ -3062,7 +4100,6 @@
               const dirX = -Math.sin(worldAng);
               const dirZ = -Math.cos(worldAng);
 
-              // Highlight active sweep head brightly while keeping the full semicircle range visible
               const distFromHead = Math.abs(localAng - sweepHead);
               const isHead = distFromHead < 0.45;
               const col = isHead ? purpleCore : purpleBright;
@@ -3084,10 +4121,9 @@
               }
             }
           } else if (axe.swingType === 'saw_circle') {
-            // Twin-Rotor Saw: Full smaller metallic grey circle around player
             const greyBlade = [0.62, 0.66, 0.72];
             const greyTooth = [0.85, 0.88, 0.92];
-            const sawRadius = reachBlocks * 0.72; // Smaller full circle than the Plasma Cleaver semicircle
+            const sawRadius = reachBlocks * 0.72;
             const spinOffset = progress * Math.PI * 4.0;
             const ringSegments = 12;
 
@@ -3108,7 +4144,6 @@
               );
             }
           } else if (axe.swingType === 'maul_hammer') {
-            // Seismic Maul: Small lightning hammer slamming down to the ground in front
             const hammerSteel = [0.45, 0.55, 0.72];
             const lightningBlue = [0.25, 0.82, 1.0];
             const lightningGold = [0.99, 0.92, 0.35];
@@ -3121,13 +4156,10 @@
             const hx = px + fwdX * reachOut;
             const hz = pz + fwdZ * reachOut;
 
-            // Hammer shaft & heavy lightning head
             writeVoxel(dynInstanceData, dynIdx++, hx - fwdX * 0.28, py + heightY + 0.22, hz - fwdZ * 0.28, 0.13, 0.13, 0.78, [0.35, 0.22, 0.12], yaw);
             writeVoxel(dynInstanceData, dynIdx++, hx, py + heightY, hz, 0.58, 0.42, 0.38, hammerSteel, yaw);
-            // Crackling lightning core on the hammer head
             writeVoxel(dynInstanceData, dynIdx++, hx, py + heightY + 0.24, hz, 0.32, 0.14, 0.44, lightningBlue, yaw);
 
-            // Ground lightning bolts radiating on impact
             if (slamT >= 0.65) {
               for (let b = 0; b < 6; b++) {
                 if (dynIdx >= MAX_DYN_VOXELS) break;
@@ -3145,10 +4177,9 @@
               }
             }
           } else {
-            // Chrono Hatchet: Normal axe blue swing in front
             const chronoBlue = [0.14, 0.68, 0.99];
             const chronoEdge = [0.75, 0.95, 1.0];
-            const slashArc = (progress - 0.5) * 1.6; // diagonal slash across front
+            const slashArc = (progress - 0.5) * 1.6;
             const swingX = px + fwdX * 1.25 + rightX * (-slashArc * 0.95);
             const swingY = py + 1.25 - progress * 0.55;
             const swingZ = pz + fwdZ * 1.25 + rightZ * (-slashArc * 0.95);
@@ -3197,7 +4228,6 @@
             }
           }
 
-          // Held Axe Model
           const rightX = Math.cos(yaw);
           const rightZ = -Math.sin(yaw);
           const fwdX = -Math.sin(yaw);
@@ -3237,19 +4267,32 @@
           lastFrameTime = now;
           const elapsed = now * 0.001;
 
-          updateTimers(dt);
-          updatePhysics(dt);
-          updateBots(dt);
-          updateGuardianBirdAndSeeds(dt);
+          if (gameStateMode === 'title' || gameStateMode === 'rules') {
+            updateDemoScene(dt);
+          } else if (gameStateMode === 'countdown') {
+            updateCountdown(dt);
+          } else if (gameStateMode === 'playing') {
+            updateTimers(dt);
+            updatePhysics(dt);
+            updateBots(dt);
+            updateGuardianBirdAndSeeds(dt);
+          }
 
           const dim = DIMENSIONS[currentDimIndex];
           currentFov += (68 - currentFov) * Math.min(1, 8 * dt);
 
-          // Camera Transform
           const mode = CAMERA_MODES[cameraModeIndex];
           const eyeBaseY = player.pos[1] + mode.height;
 
-          if (mode.dist === 0) {
+          if (gameStateMode === 'title' || gameStateMode === 'rules') {
+            const camDist = 11.5;
+            camEye[0] = Math.cos(demoBot.orbitAngle) * camDist;
+            camEye[1] = 8.4;
+            camEye[2] = Math.sin(demoBot.orbitAngle) * camDist;
+            camTarget[0] = demoBot.pos[0] * 0.4;
+            camTarget[1] = 2.6;
+            camTarget[2] = demoBot.pos[2] * 0.4;
+          } else if (mode.dist === 0) {
             camEye[0] = player.pos[0];
             camEye[1] = eyeBaseY;
             camEye[2] = player.pos[2];
@@ -3319,10 +4362,8 @@
           const seaRgb = hexToRgb(dim.seaColor);
           writeVoxel(dynInstanceData, dynCount++, 0, dim.seaLevel - 0.5, 0, 180, 1.0, 180, seaRgb, 0);
 
-          // Guardian Bird
           dynCount = drawGuardianBirdModel(dynCount, dim, now);
 
-          // Falling Glowing Seeds
           const seedRgb = hexToRgb(dim.bird.seedColor);
           for (let i = 0; i < fallingSeeds.length; i++) {
             if (dynCount >= MAX_DYN_VOXELS) break;
@@ -3330,52 +4371,83 @@
             writeVoxel(dynInstanceData, dynCount++, s.x, s.y, s.z, 0.34, 0.34, 0.34, seedRgb, now * 0.015);
           }
 
-          // Player Lumberbot + Bespoke Axe Swing Graphic
-          const playerAxe = AXES[playerAxeIndex];
-          const playerAbil = ABILITIES[playerAbilityIndex];
-          const playerAxeRgb = hexToRgb(playerAxe.color);
-          dynCount = drawLumberbotVoxelModel(
-            dynCount,
-            player,
-            [0.88, 0.91, 0.95],
-            hexToRgb(dim.accentColor),
-            playerAxeRgb,
-            player.isThrusting,
-            now,
-            cameraModeIndex === 2
-          );
-          dynCount = drawAxeSwingEffect(
-            dynCount,
-            player,
-            playerAxe,
-            playerAxe.reachBlocks + playerAbil.reachAdd,
-            player.isThrusting ? Math.sin(now * 0.014) * 0.06 : 0
-          );
-
-          // Rival Personality Lumberbots + Bespoke Axe Swings
-          for (let i = 0; i < rivalBots.length; i++) {
-            const bot = rivalBots[i];
-            if (dynCount + 26 >= MAX_DYN_VOXELS) break;
+          if (gameStateMode === 'title' || gameStateMode === 'rules') {
+            const demoAxe = AXES[playerAxeIndex];
             dynCount = drawLumberbotVoxelModel(
               dynCount,
-              bot,
-              hexToRgb(bot.bodyColor),
-              hexToRgb(bot.visorColor),
-              hexToRgb(bot.axe.color),
-              true,
-              now + i * 300,
+              demoBot,
+              [0.38, 0.85, 0.98],
+              [0.99, 0.94, 0.35],
+              hexToRgb(demoAxe.color),
+              false,
+              now,
               false
             );
             dynCount = drawAxeSwingEffect(
               dynCount,
-              bot,
-              bot.axe,
-              bot.axe.reachBlocks,
-              Math.sin((now + i * 300) * 0.014) * 0.06
+              demoBot,
+              demoAxe,
+              demoAxe.reachBlocks * 0.85,
+              0
             );
+          } else {
+            const playerAxe = AXES[playerAxeIndex];
+            const playerAbil = ABILITIES[playerAbilityIndex];
+            const playerAxeRgb = hexToRgb(playerAxe.color);
+            dynCount = drawLumberbotVoxelModel(
+              dynCount,
+              player,
+              fizzyOilTimer > 0 ? [0.99, 0.84, 0.18] : [0.88, 0.91, 0.95],
+              hexToRgb(dim.accentColor),
+              playerAxeRgb,
+              player.isThrusting,
+              now,
+              cameraModeIndex === 2
+            );
+            dynCount = drawAxeSwingEffect(
+              dynCount,
+              player,
+              playerAxe,
+              playerAxe.reachBlocks + playerAbil.reachAdd,
+              player.isThrusting ? Math.sin(now * 0.014) * 0.06 : 0
+            );
+
+            if (fizzyOilTimer > 0 && Math.random() < 0.65) {
+              burstCubes.push({
+                x: player.pos[0] + (Math.random() - 0.5) * 0.6,
+                y: player.pos[1] + 0.4 + Math.random() * 1.1,
+                z: player.pos[2] + (Math.random() - 0.5) * 0.6,
+                vx: (Math.random() - 0.5) * 2.2,
+                vy: 1.4 + Math.random() * 2.0,
+                vz: (Math.random() - 0.5) * 2.2,
+                rgb: [0.99, 0.88, 0.22],
+                life: 0.38
+              });
+            }
+
+            for (let i = 0; i < rivalBots.length; i++) {
+              const bot = rivalBots[i];
+              if (dynCount + 26 >= MAX_DYN_VOXELS) break;
+              dynCount = drawLumberbotVoxelModel(
+                dynCount,
+                bot,
+                hexToRgb(bot.bodyColor),
+                hexToRgb(bot.visorColor),
+                hexToRgb(bot.axe.color),
+                true,
+                now + i * 300,
+                false
+              );
+              dynCount = drawAxeSwingEffect(
+                dynCount,
+                bot,
+                bot.axe,
+                bot.axe.reachBlocks,
+                Math.sin((now + i * 300) * 0.014) * 0.06
+              );
+            }
           }
 
-          // Seismic Maul Ground Shockwave Rings
           for (let i = seismicSlams.length - 1; i >= 0; i--) {
             const slam = seismicSlams[i];
             slam.life -= dt;
@@ -3401,7 +4473,6 @@
             }
           }
 
-          // Expanding Stun Shockwave Cubes
           for (let i = stunRings.length - 1; i >= 0; i--) {
             const sr = stunRings[i];
             sr.life -= dt;
@@ -3428,7 +4499,6 @@
             }
           }
 
-          // Chop Burst Cubes
           for (let i = burstCubes.length - 1; i >= 0; i--) {
             const b = burstCubes[i];
             b.life -= dt;
@@ -3476,10 +4546,12 @@
               particleData[o + 1] += Math.sin(elapsed + phase) * dt * 0.35;
             }
 
-            if (particleData[o] - player.pos[0] > 22) particleData[o] -= 44;
-            if (particleData[o] - player.pos[0] < -22) particleData[o] += 44;
-            if (particleData[o + 2] - player.pos[2] > 22) particleData[o + 2] -= 44;
-            if (particleData[o + 2] - player.pos[2] < -22) particleData[o + 2] += 44;
+            const centerX = (gameStateMode === 'title' || gameStateMode === 'rules') ? 0 : player.pos[0];
+            const centerZ = (gameStateMode === 'title' || gameStateMode === 'rules') ? 0 : player.pos[2];
+            if (particleData[o] - centerX > 22) particleData[o] -= 44;
+            if (particleData[o] - centerX < -22) particleData[o] += 44;
+            if (particleData[o + 2] - centerZ > 22) particleData[o + 2] -= 44;
+            if (particleData[o + 2] - centerZ < -22) particleData[o + 2] += 44;
           }
 
           gl.useProgram(particleProg);
@@ -3511,7 +4583,7 @@
             }
             runStage('initGL', () => resizeCanvas());
             runStage('updateLoadout', () => updateLoadoutHUD());
-            runStage('generateDimension', () => buildDimension(0));
+            runStage('generateDimension', () => setupDemoScene());
             runStage('startLoop', () => {
               lastFrameTime = performance.now();
               requestAnimationFrame(renderFrame);
