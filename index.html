@@ -1175,6 +1175,125 @@
       padding: 12px 14px;
       font-size: 15px;
     }
+
+    /* ---------- Boss battle HUD ---------- */
+    #boss-hud {
+      position: fixed;
+      top: calc(var(--safe-top) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 460px);
+      z-index: 30;
+      pointer-events: none;
+      padding: 8px 12px 10px;
+      border-radius: 14px;
+      background: rgba(15, 6, 10, 0.78);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.35);
+      font-family: inherit;
+      color: #fff;
+    }
+    #boss-hud .bh-row { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 12px; letter-spacing: 1px; }
+    #boss-hud .bh-name { color: #fca5a5; }
+    #boss-hud .bh-bar { margin-top: 6px; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    #bh-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #f97316, #facc15); transition: width 0.2s ease; }
+    #bh-hearts { margin-top: 6px; font-size: 16px; text-align: center; letter-spacing: 3px; }
+
+    /* ---------- Credits ---------- */
+    #credits-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: radial-gradient(ellipse at 50% 120%, #14532d 0%, #052e16 45%, #020617 100%);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      color: #ecfdf5;
+      text-align: center;
+    }
+    #credits-roll {
+      position: absolute;
+      top: 100%;
+      width: min(90vw, 520px);
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    #credits-screen.rolling #credits-roll { animation: creditsRoll 26s linear forwards; }
+    @keyframes creditsRoll { from { transform: translateY(0); } to { transform: translateY(calc(-100% - 100vh)); } }
+    #credits-roll h2 { font-size: 28px; margin: 0 0 6px; color: #86efac; letter-spacing: 2px; }
+    #credits-roll h3 { font-size: 13px; margin: 34px 0 4px; color: #4ade80; letter-spacing: 3px; }
+    #credits-roll p { margin: 2px 0; font-size: 16px; }
+    #credits-roll .cr-big { font-size: 64px; margin: 30px 0; }
+    #credits-roll .cr-quote { font-style: italic; color: #bbf7d0; font-size: 18px; margin-top: 40px; }
+    #btn-credits-done {
+      position: absolute;
+      bottom: calc(var(--safe-bottom) + 22px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* ---------- Title seedling ---------- */
+    .title-seedling {
+      margin-top: 4px;
+      font-size: 20px;
+      opacity: 0.85;
+      filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.8));
+      animation: seedSway 3.2s ease-in-out infinite;
+    }
+    @keyframes seedSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+    /* ---------- Incoming signal ---------- */
+    #signal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.45s ease;
+    }
+    #signal-overlay.fade { opacity: 0; }
+    #signal-static {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      opacity: 0.22;
+    }
+    .signal-frame {
+      position: relative;
+      width: min(56vw, 230px);
+      aspect-ratio: 1;
+      border: 2px solid rgba(190, 242, 100, 0.6);
+      background: rgba(10, 20, 10, 0.85);
+      box-shadow: 0 0 30px rgba(190, 242, 100, 0.25);
+      animation: sigJitter 0.18s steps(2) infinite;
+      overflow: hidden;
+    }
+    .signal-frame svg { width: 100%; height: 100%; display: block; filter: drop-shadow(2px 0 0 rgba(255,0,80,0.6)) drop-shadow(-2px 0 0 rgba(0,220,255,0.6)); }
+    .signal-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0 2px, transparent 2px 4px);
+      pointer-events: none;
+    }
+    .signal-label { position: relative; color: #a3e635; font: 800 11px/1 monospace; letter-spacing: 3px; opacity: 0.7; animation: sigBlink 0.9s steps(2) infinite; }
+    #signal-text {
+      position: relative;
+      min-height: 1.4em;
+      color: #ecfccb;
+      font: 900 clamp(18px, 5vw, 30px)/1.3 monospace;
+      text-shadow: 2px 0 rgba(255,0,80,0.7), -2px 0 rgba(0,220,255,0.7);
+      text-align: center;
+      padding: 0 16px;
+    }
+    @keyframes sigJitter { 0% { transform: translate(0,0); } 50% { transform: translate(2px,-1px) skewX(1deg); } 100% { transform: translate(-1px,1px); } }
+    @keyframes sigBlink { 50% { opacity: 0.2; } }
   </style>
 </head>
 <body>
@@ -1199,6 +1318,7 @@
     <div class="title-hero-top">
       <div class="game-kicker">MULTIVERSE VOXEL ARENA</div>
       <h1 class="game-title">LUMBERBOT CHALLENGE</h1>
+      <div id="title-seedling" class="title-seedling hidden" aria-hidden="true">🌱</div>
     </div>
 
     <div class="title-hero-bottom">
@@ -1270,7 +1390,7 @@
     <div id="cs-banner" class="cs-banner hidden"></div>
     <div class="cs-dialog">
       <div class="cs-dialog-head">
-        <span class="cs-speaker">🤖 BOSS BOT</span>
+        <span id="cs-speaker" class="cs-speaker">🤖 BOSS BOT</span>
         <span id="cs-badge" class="cs-badge">ROUND 1</span>
       </div>
       <div id="cs-text" class="cs-text"></div>
@@ -1286,7 +1406,7 @@
   <section id="gameover-screen" class="modal-screen hidden" aria-label="Game Over">
     <div class="title-card">
       <div class="game-logo-wrap">
-        <div class="game-kicker" style="color:#f87171;">3 LAST-PLACE LOSSES</div>
+        <div class="game-kicker" style="color:#f87171;">FIRED &amp; OUT-CLEANED</div>
         <h2 class="game-title" style="font-size:24px;background:linear-gradient(135deg,#ffffff,#f87171,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">GAME OVER</h2>
       </div>
 
@@ -1439,6 +1559,56 @@
       </button>
     </div>
   </footer>
+
+  <div id="boss-hud" class="hidden" aria-live="polite">
+    <div class="bh-row"><span class="bh-name">🤖 BOSS BOT</span><span id="bh-hits">0 / 20 HITS</span></div>
+    <div class="bh-bar"><div id="bh-fill"></div></div>
+    <div id="bh-hearts">❤️❤️❤️</div>
+  </div>
+
+  <section id="credits-screen" class="hidden" aria-label="Credits">
+    <div id="credits-roll">
+      <h2>LUMBERBOT CHALLENGE</h2>
+      <p>THE END</p>
+      <div class="cr-big">🌱</div>
+      <h3>NEW MANAGEMENT</h3>
+      <p>YOU</p>
+      <h3>FORMER BOSS BOT</h3>
+      <p>Retired to the compost heap</p>
+      <h3>REFORESTATION CREW</h3>
+      <p>Every Lumberbot who put down the axe</p>
+      <h3>SANITATION DEPT.</h3>
+      <p>The Garbage Bots (now on lunch break)</p>
+      <h3>TREES CUT DOWN BY THE NEW BOSS</h3>
+      <p>0</p>
+      <h3>TREES PLANTED</h3>
+      <p>All of them</p>
+      <p class="cr-quote">“A forest isn’t a high score.”</p>
+      <div class="cr-big">🌳🌲🌳</div>
+      <p>Thanks for playing.</p>
+    </div>
+    <button type="button" id="btn-credits-done" class="glow-start-btn hidden">🌱 BACK TO TITLE</button>
+  </section>
+
+  <div id="signal-overlay" class="hidden" aria-live="assertive">
+    <canvas id="signal-static" width="96" height="64"></canvas>
+    <div class="signal-label">▌INCOMING SIGNAL ▌ SOURCE: ???</div>
+    <div class="signal-frame">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <rect width="16" height="16" fill="#0a140a"/>
+        <g fill="#d9f99d">
+          <rect x="4" y="0" width="2" height="6"/><rect x="10" y="0" width="2" height="6"/>
+          <rect x="3" y="5" width="10" height="7"/><rect x="4" y="12" width="8" height="2"/>
+          <rect x="2" y="7" width="1" height="4"/><rect x="13" y="7" width="1" height="4"/>
+        </g>
+        <g fill="#f9a8d4"><rect x="5" y="1" width="1" height="4"/><rect x="10" y="1" width="1" height="4"/></g>
+        <rect x="5" y="7" width="2" height="2" fill="#000"/><rect x="9" y="7" width="2" height="2" fill="#dc2626"/>
+        <rect x="7" y="10" width="2" height="1" fill="#f472b6"/>
+        <rect x="6" y="11" width="1" height="1" fill="#000"/><rect x="9" y="11" width="1" height="1" fill="#000"/>
+      </svg>
+    </div>
+    <div id="signal-text"></div>
+  </div>
 
   <script>
     /**
@@ -1839,6 +2009,31 @@
             tone(c, 'square', 440, 392, now + 0.26, 0.22, 0.09);
           }
 
+          function playVacuumSound() {
+            const c = ensureContext();
+            if (!c) return;
+            const now = c.currentTime;
+            tone(c, 'sine', 420, 1180, now, 0.12, 0.12);
+            noiseHit(c, now, 0.1, 0.1, 'highpass', 2600);
+          }
+
+          function playDumpSound() {
+            const c = ensureContext();
+            if (!c) return;
+            const now = c.currentTime;
+            noiseHit(c, now, 0.3, 0.32, 'lowpass', 700);
+            tone(c, 'square', 523, 523, now + 0.05, 0.08, 0.08);
+            tone(c, 'square', 784, 784, now + 0.15, 0.12, 0.08);
+          }
+
+          function playStaticSound(durationSec = 0.5) {
+            const c = ensureContext();
+            if (!c) return;
+            const now = c.currentTime;
+            noiseHit(c, now, durationSec, 0.16, 'bandpass', 1800 + Math.random() * 2400);
+            if (Math.random() < 0.5) tone(c, 'square', 60 + Math.random() * 90, 40, now, Math.min(0.3, durationSec), 0.05);
+          }
+
           return {
             unlock: ensureContext,
             playChop: playChopSound,
@@ -1853,6 +2048,9 @@
             playBossShock: playBossShockSound,
             playCrunch: playCrunchSound,
             playRoombaBeep,
+            playVacuum: playVacuumSound,
+            playDump: playDumpSound,
+            playStatic: playStaticSound,
             toggleMute,
             isMuted: () => muted
           };
@@ -2754,6 +2952,17 @@
           csStandings: document.getElementById('cs-standings'),
           csStats: document.getElementById('cs-stats'),
           csContinue: document.getElementById('cs-continue'),
+          csSpeaker: document.getElementById('cs-speaker'),
+          bossHud: document.getElementById('boss-hud'),
+          bhHits: document.getElementById('bh-hits'),
+          bhFill: document.getElementById('bh-fill'),
+          bhHearts: document.getElementById('bh-hearts'),
+          creditsScreen: document.getElementById('credits-screen'),
+          btnCreditsDone: document.getElementById('btn-credits-done'),
+          titleSeedling: document.getElementById('title-seedling'),
+          signalOverlay: document.getElementById('signal-overlay'),
+          signalText: document.getElementById('signal-text'),
+          signalStatic: document.getElementById('signal-static'),
           gameoverScreen: document.getElementById('gameover-screen'),
           goTotalTrees: document.getElementById('go-total-trees'),
           goRoundsLasted: document.getElementById('go-rounds-lasted'),
@@ -2813,7 +3022,13 @@
 
         function setupDemoScene() {
           gameStateMode = 'title';
+          arena = 'island';
           setGameplayHudVisible(false);
+          restoreIslandHud();
+          if (dom.topHud) dom.topHud.classList.add('hidden');
+          if (dom.creditsScreen) dom.creditsScreen.classList.add('hidden');
+          if (dom.titleScreen) dom.titleScreen.classList.remove('hidden');
+          syncSeedlingMark();
           const dim = DIMENSIONS[0];
           currentDimIndex = 0;
           const rand = mulberry32(1337);
@@ -2986,6 +3201,10 @@
           if (dom.rulesModal) dom.rulesModal.classList.add('hidden');
           hideCutsceneUI();
           usedBossLines.clear();
+          runDifficulty = 0;
+          runQuiet = true;
+          arena = 'island';
+          restoreIslandHud();
           if (dom.gameoverScreen) dom.gameoverScreen.classList.add('hidden');
 
           setGameplayHudVisible(true);
@@ -2993,19 +3212,13 @@
           updateRunRecordHUD();
           buildDimension(0);
 
-          gameStateMode = 'countdown';
-          countdownTimer = 3.65;
-          lastCountdownBeep = 4;
-          if (dom.countdownOverlay) dom.countdownOverlay.classList.remove('hidden');
-          if (dom.countdownText) {
-            dom.countdownText.classList.remove('chop-go');
-            dom.countdownText.textContent = '3';
-          }
+          beginRoundCountdown();
         }
 
         function updateCountdown(dt) {
           if (gameStateMode !== 'countdown') return;
           countdownTimer -= dt;
+          updateDropIn(dt);
 
           if (countdownTimer > 0.65) {
             const countNum = Math.ceil(countdownTimer - 0.65);
@@ -3036,9 +3249,10 @@
               }
             }
           } else {
+            updateDropIn(0, true);
             if (dom.countdownOverlay) dom.countdownOverlay.classList.add('hidden');
             gameStateMode = 'playing';
-            showToast('ROUND 1 START! CHOP MORE TREES THAN THE BOTS!');
+            showToast(roundStartMessage());
           }
         }
 
@@ -3489,7 +3703,14 @@
           roomba: false,
           roombaAngle: 0,
           roombaBeepT: 0,
-          bottle: null
+          bottle: null,
+          next: 'next_round',
+          playerIsGarbage: false,
+          playerCrown: false,
+          crownY: null,
+          saplings: [],
+          bossFall: 0,
+          plantTargets: null
         };
 
         function cutsceneOwnsCamera() {
@@ -3560,8 +3781,12 @@
             : playerRank === 1;
           const isLastPlace = playerRank === standings.length && standings[standings.length - 1].score === player.dimScore;
 
+          const quietRound = player.dimScore === 0 && roundStunHits > 0;
+          runQuiet = runQuiet && quietRound;
+
           if (isFirstPlace) {
             runWins++;
+            runDifficulty++;
             updateCareerWL(1, 0);
             fizzyOilTimer = 20.0;
           } else if (isLastPlace) {
@@ -3574,6 +3799,7 @@
 
           const isFinal = runLosses >= MAX_STRIKE_LOSSES;
           startRoundCutscene({
+            kind: isLastPlace && isFinal && runQuiet ? 'defy' : undefined,
             standings,
             rank: playerRank,
             isFirst: isFirstPlace,
@@ -3648,6 +3874,9 @@
           } else if (name === 'crusher') {
             eye = at(P, 1.2, 6.2 * zoom, 3.0);
             look = at(P, 0.4, 0, 2.6);
+          } else if (name === 'plant') {
+            eye = at(P, -7.5 * zoom, 4.5 * zoom, 7.5);
+            look = at(P, 2.0, 0, 0.5);
           } else if (name === 'roomba') {
             eye = at(P, 1.4, 1.9 * zoom, 1.7);
             look = at(P, 0, 0, -0.05);
@@ -3660,7 +3889,21 @@
           return { eye, look };
         }
 
-        function layoutCutsceneStage() {
+        function layoutCutsceneStage(fixed) {
+          if (fixed) {
+            // Pre-set stage (e.g. the boss's office): no searching, rivals stay put
+            const P = fixed.P.slice(), B = fixed.B.slice();
+            const dx = B[0] - P[0], dz = B[2] - P[2];
+            const len = Math.hypot(dx, dz) || 1;
+            const D = [dx / len, dz / len];
+            cutscene.P = P; cutscene.B = B; cutscene.D = D;
+            cutscene.S = fixed.side === -1 ? [-D[1], D[0]] : [D[1], -D[0]];
+            cutscene.playerYaw = Math.atan2(-D[0], -D[1]);
+            cutscene.bossYaw = Math.atan2(D[0], D[1]);
+            player.pos[0] = P[0]; player.pos[1] = P[1]; player.pos[2] = P[2];
+            player.yaw = cutscene.playerYaw;
+            return;
+          }
           snapPlayerToSafeGround();
           const P = [player.pos[0], player.pos[1], player.pos[2]];
 
@@ -3703,7 +3946,7 @@
           player.vel[0] = 0; player.vel[1] = 0; player.vel[2] = 0;
 
           // Clear trees that would block the shots
-          const shots = ['wide', 'boss_close', 'player_close', 'crusher', 'roomba'];
+          const shots = ['wide', 'boss_close', 'player_close', 'crusher', 'roomba', 'plant'];
           hideFloraNearSegment(P[0], P[2], B[0], B[2], 2.4);
           for (const name of shots) {
             const { eye } = computeShot(name);
@@ -3726,56 +3969,113 @@
         }
 
         // ---------- 4) Cutscene scripts ----------
-        const say = (text, opts = {}) => ({ type: 'say', text, big: !!opts.big, shot: opts.shot || 'wide', hold: opts.hold });
+        const BOSS_SPEAKER = '🤖 BOSS BOT';
+        const say = (text, opts = {}) => ({
+          type: 'say', text, big: !!opts.big, shot: opts.shot || 'wide', hold: opts.hold,
+          speaker: opts.speaker || BOSS_SPEAKER, mood: opts.mood
+        });
         const act = (name, dur, shot) => ({ type: 'act', name, dur, shot: shot || 'wide' });
 
-        function buildCutsceneScript(r) {
-          if (r.isLast && r.isFinal) {
-            return [
-              act('arrive', 1.5),
-              say(pickBossLine(BOSS_LINES.fired)),
-              say("YOU'RE... FIRED!!!", { big: true, shot: 'boss_close', hold: 0.7 }),
-              act('raise', 0.8, 'boss_close'),
-              act('slam', 0.35, 'wide'),
-              act('shock', 1.7, 'player_close'),
-              act('crusher', 1.7, 'crusher'),
-              act('reveal', 1.6, 'roomba'),
-              say("Congratulations on your new career, GARBAGE BOT. Those floors won't sweep themselves.", { shot: 'roomba' })
-            ];
+        function buildCutsceneScript(r, kind) {
+          switch (kind) {
+            case 'fired':
+              return [
+                act('arrive', 1.5),
+                say(pickBossLine(BOSS_LINES.fired)),
+                say("YOU'RE... FIRED!!!", { big: true, shot: 'boss_close', hold: 0.7 }),
+                act('raise', 0.8, 'boss_close'),
+                act('slam', 0.35, 'wide'),
+                act('shock', 1.7, 'player_close'),
+                act('crusher', 1.7, 'crusher'),
+                act('reveal', 1.6, 'roomba'),
+                say("Congratulations on your new career, GARBAGE BOT. Report to my office. NOW.", { shot: 'roomba' })
+              ];
+            case 'fight_lost':
+              return [
+                act('present', 0.4),
+                say("Ha! Did you really think you could zap your way to the top?", { shot: 'boss_close' }),
+                say("YOU'RE... FIRED!!!", { big: true, shot: 'boss_close', hold: 0.7 }),
+                act('raise', 0.8, 'boss_close'),
+                act('slam', 0.35, 'wide'),
+                act('shock', 1.7, 'player_close'),
+                act('crusher', 1.7, 'crusher'),
+                act('reveal', 1.6, 'roomba'),
+                say("Now get to my office, GARBAGE BOT. Those floors won't sweep themselves.", { shot: 'roomba' })
+              ];
+            case 'defy':
+              return [
+                act('arrive', 1.5),
+                say('Three rounds. ZERO trees. All you did was zap my workers.'),
+                say("Every other bot chops. YOU just... stop them. Do you have any idea what you're doing to my profits?!", { shot: 'boss_close' }),
+                act('nod', 0.6, 'boss_close'),
+                say('No crusher for you. I will deal with you MYSELF!', { big: true, shot: 'boss_close', hold: 0.9 }),
+                say('Zap him with STUN or whack him with your axe: 20 hits. Dodge his garbage, and watch out for the shock bots!', { speaker: '⚡ YOUR CIRCUITS', mood: 'good' })
+              ];
+            case 'gb_intro':
+              return [
+                act('present', 0.5),
+                say('Welcome to Sanitation, GARBAGE BOT.', { shot: 'boss_close' }),
+                say('I make the mess. You vacuum it up. Your bag holds 5 pieces, then empty it in the dumpster. Only dumped garbage counts.'),
+                say('Out-clean these three in 60 seconds and MAYBE I promote you back to Lumberbot. Lose, and you are SCRAP.', { shot: 'boss_close' })
+              ];
+            case 'gb_win':
+              return [
+                act('present', 0.4),
+                say("Hmph. You out-cleaned all three of them. Even I can't argue with those numbers.", { shot: 'boss_close' }),
+                say('Fine. You are PROMOTED. Back to the forest, LUMBERBOT!', { big: true, shot: 'boss_close', hold: 0.6 }),
+                act('promote', 1.6, 'player_close'),
+                say('Back to chopping. The other bots will be waiting.')
+              ];
+            case 'gb_lose':
+              return [
+                act('present', 0.4),
+                say("You couldn't even beat them at GARBAGE?", { shot: 'boss_close' }),
+                say("You're not fired. You're DECOMMISSIONED.", { big: true, shot: 'boss_close', hold: 0.8 })
+              ];
+            case 'ending':
+              return [
+                act('boss_fall', 1.4, 'wide'),
+                say('Impossible... beaten by a lumberbot who never chopped a single tree...'),
+                say('Maybe... maybe the forest was worth more standing.', { shot: 'boss_close' }),
+                act('crown', 1.4, 'player_close'),
+                say('New rule, everybody. No more chopping. From now on, we PLANT.', { speaker: '👑 YOU • THE NEW BOSS', mood: 'good', shot: 'player_close' }),
+                act('plant', 6.0, 'plant'),
+                say('The forest was never ours to take.', { speaker: '🌱', mood: 'good', shot: 'plant', hold: 2.2 })
+              ];
+            case 'shock': {
+              const pool = r.strikes >= 2 ? BOSS_LINES.strike2 : BOSS_LINES.strike1;
+              const outro = r.strikes >= 2
+                ? "That's strike TWO. One more last place and you're SCRAP. Next world. MOVE!"
+                : "That's strike ONE. Now get to the next world and CHOP like your battery depends on it!";
+              return [
+                act('arrive', 1.5),
+                say(`ROUND ${r.round} RESULTS ARE IN... and you came in DEAD LAST.`),
+                say(pickBossLine(pool)),
+                say("HERE'S AN INCENTIVE...", { big: true, shot: 'boss_close', hold: 0.6 }),
+                act('raise', 0.8, 'boss_close'),
+                act('slam', 0.35, 'wide'),
+                act('shock', 2.2, 'player_close'),
+                act('smoke', 0.9, 'player_close'),
+                say(outro)
+              ];
+            }
+            case 'fizzy':
+              return [
+                act('arrive', 1.5),
+                say(pickBossLine(BOSS_LINES.first)),
+                say('You earned this. One Bottle of FIZZY OIL. Catch!'),
+                act('toss', 1.1, 'wide'),
+                act('chug', 1.6, 'player_close'),
+                say('2× speed for your first 20 seconds. And I am upgrading the other bots: faster, sharper. Let us see you keep up!')
+              ];
+            default:
+              return [
+                act('arrive', 1.5),
+                say(pickBossLine(BOSS_LINES.middle)),
+                act('nod', 0.9, 'boss_close'),
+                say('Now get to the next world, lumberbot. CHOP CHOP!')
+              ];
           }
-          if (r.isLast) {
-            const pool = r.strikes >= 2 ? BOSS_LINES.strike2 : BOSS_LINES.strike1;
-            const outro = r.strikes >= 2
-              ? "That's strike TWO. One more last place and you're SCRAP. Next world. MOVE!"
-              : "That's strike ONE. Now get to the next world and CHOP like your battery depends on it!";
-            return [
-              act('arrive', 1.5),
-              say(`ROUND ${r.round} RESULTS ARE IN... and you came in DEAD LAST.`),
-              say(pickBossLine(pool)),
-              say("HERE'S AN INCENTIVE...", { big: true, shot: 'boss_close', hold: 0.6 }),
-              act('raise', 0.8, 'boss_close'),
-              act('slam', 0.35, 'wide'),
-              act('shock', 2.2, 'player_close'),
-              act('smoke', 0.9, 'player_close'),
-              say(outro)
-            ];
-          }
-          if (r.isFirst) {
-            return [
-              act('arrive', 1.5),
-              say(pickBossLine(BOSS_LINES.first)),
-              say('You earned this. One Bottle of FIZZY OIL. Catch!'),
-              act('toss', 1.1, 'wide'),
-              act('chug', 1.6, 'player_close'),
-              say('2× speed for your first 20 seconds. Now go to the next world and do it AGAIN!')
-            ];
-          }
-          return [
-            act('arrive', 1.5),
-            say(pickBossLine(BOSS_LINES.middle)),
-            act('nod', 0.9, 'boss_close'),
-            say('Now get to the next world, lumberbot. CHOP CHOP!')
-          ];
         }
 
         function resetCutsceneActors() {
@@ -3783,46 +4083,67 @@
             ended: false, stepIdx: 0, stepT: 0, stepStarted: false, typedShown: 0, blipT: 0, talking: false,
             shake: 0, bossScale: 0, beam: 0, armRaise: 0, slam: 0, nod: 0, buttonDown: false,
             shocking: false, sooty: false, playerHidden: false, playerGold: false,
-            crusherY: null, crushed: false, roomba: false, roombaAngle: 0, roombaBeepT: 1.2, bottle: null, landed: false
+            crusherY: null, crushed: false, roomba: false, roombaAngle: 0, roombaBeepT: 1.2, bottle: null, landed: false,
+            playerIsGarbage: false, playerCrown: false, crownY: null, saplings: [], bossFall: 0, plantTargets: null
           });
         }
 
+        const CUTSCENE_SETUP = {
+          shock:      { mood: 'bad',  next: 'next_round', angry: true },
+          fizzy:      { mood: 'gold', next: 'next_round', angry: false },
+          praise:     { mood: 'good', next: 'next_round', angry: false },
+          fired:      { mood: 'bad',  next: 'garbage',    angry: true,  cont: '🗑️ REPORT TO THE OFFICE' },
+          fight_lost: { mood: 'bad',  next: 'garbage',    angry: true,  cont: '🗑️ REPORT TO THE OFFICE', noResults: true },
+          defy:       { mood: 'bad',  next: 'bossfight',  angry: true,  cont: '⚡ FIGHT!' },
+          gb_intro:   { mood: 'bad',  next: 'gb_start',   angry: true,  cont: '🗑️ START CLEANING', noResults: true },
+          gb_win:     { mood: 'gold', next: 'promote',    angry: false, cont: '🪓 BACK TO THE FOREST', noResults: true },
+          gb_lose:    { mood: 'bad',  next: 'gameover',   angry: true,  cont: 'CONTINUE →', noResults: true },
+          ending:     { mood: 'good', next: 'credits',    angry: false, cont: '🌱 THE END', noResults: true }
+        };
+
         function startRoundCutscene(results) {
           resetCutsceneActors();
+          const kind = results.kind || (results.isLast ? (results.isFinal ? 'fired' : 'shock') : (results.isFirst ? 'fizzy' : 'praise'));
+          const setup = CUTSCENE_SETUP[kind];
           cutscene.active = true;
           cutscene.results = results;
-          cutscene.isFinal = results.isLast && results.isFinal;
-          cutscene.kind = results.isLast ? (cutscene.isFinal ? 'fired' : 'shock') : (results.isFirst ? 'fizzy' : 'praise');
-          cutscene.mood = results.isLast ? 'angry' : 'happy';
-          cutscene.steps = buildCutsceneScript(results);
+          cutscene.kind = kind;
+          cutscene.next = setup.next;
+          cutscene.isFinal = setup.next !== 'next_round';
+          cutscene.mood = setup.angry ? 'angry' : 'happy';
+          cutscene.showResults = !setup.noResults;
+          cutscene.steps = buildCutsceneScript(results, kind);
 
           gameStateMode = 'cutscene';
           setGameplayHudVisible(false);
-          layoutCutsceneStage();
+          if (dom.bossHud) dom.bossHud.classList.add('hidden');
+          layoutCutsceneStage(results.stage);
+          if (results.playerIsGarbage) cutscene.playerIsGarbage = true;
+          if (results.bossPresent) cutscene.bossScale = 1;
 
           cutscene.camBase = [camEye[0], camEye[1], camEye[2]];
           cutscene.camLook = [camTarget[0], camTarget[1], camTarget[2]];
           cutscene.shot = 'wide';
 
-          // Dialog chrome
           const ov = dom.cutsceneOverlay;
           if (ov) {
-            ov.dataset.mood = results.isLast ? 'bad' : (results.isFirst ? 'gold' : 'good');
+            ov.dataset.mood = setup.mood;
             ov.classList.remove('hidden', 'cs-on');
             void ov.offsetWidth;
             ov.classList.add('cs-on');
           }
           if (dom.csBadge) {
-            dom.csBadge.textContent = results.isLast
-              ? (cutscene.isFinal ? `💀 STRIKE ${results.strikes}/${MAX_STRIKE_LOSSES} • FIRED` : `⚠️ LAST PLACE • STRIKE ${results.strikes}/${MAX_STRIKE_LOSSES}`)
-              : (results.isFirst ? '🏆 1ST PLACE' : `#${results.rank} PLACE`);
+            dom.csBadge.textContent = results.badge || (results.isLast
+              ? (kind === 'shock' ? `⚠️ LAST PLACE • STRIKE ${results.strikes}/${MAX_STRIKE_LOSSES}` : `💀 STRIKE ${results.strikes}/${MAX_STRIKE_LOSSES}`)
+              : (results.isFirst ? '🏆 1ST PLACE' : `#${results.rank} PLACE`));
           }
+          if (dom.csSpeaker) dom.csSpeaker.textContent = BOSS_SPEAKER;
           if (dom.csText) { dom.csText.textContent = ''; dom.csText.classList.remove('big'); }
           if (dom.csBanner) dom.csBanner.className = 'cs-banner hidden';
           if (dom.csResults) dom.csResults.classList.add('hidden');
           if (dom.csContinue) {
             dom.csContinue.classList.add('hidden');
-            dom.csContinue.textContent = cutscene.isFinal ? 'CONTINUE →' : '🌀 CONTINUE TO NEXT WORLD';
+            dom.csContinue.textContent = setup.cont || '🌀 CONTINUE TO NEXT WORLD';
           }
         }
 
@@ -3836,18 +4157,19 @@
 
         function showCutsceneResults() {
           const r = cutscene.results;
-          if (!r) return;
-          if (dom.csStandings) {
-            dom.csStandings.innerHTML = r.standings.map((s, idx) => `
-              <div class="cs-row ${s.id === 'player' ? 'is-player' : ''}">
-                <span>#${idx + 1} <span style="color:${s.color};">●</span> ${s.name}</span>
-                <span class="cs-score">🌲 ${s.score}</span>
-              </div>`).join('');
+          if (r && cutscene.showResults && r.standings) {
+            if (dom.csStandings) {
+              dom.csStandings.innerHTML = r.standings.map((s, idx) => `
+                <div class="cs-row ${s.id === 'player' ? 'is-player' : ''}">
+                  <span>#${idx + 1} <span style="color:${s.color};">●</span> ${s.name}</span>
+                  <span class="cs-score">${r.scoreIcon || '🌲'} ${s.score}</span>
+                </div>`).join('');
+            }
+            if (dom.csStats) {
+              dom.csStats.textContent = r.statsLine || `ROUND ${r.round} • ${r.dimName} • RUN TOTAL 🌲 ${r.totalTrees} • ${r.wins}W • ${r.strikes}/${MAX_STRIKE_LOSSES} STRIKES`;
+            }
+            if (dom.csResults) dom.csResults.classList.remove('hidden');
           }
-          if (dom.csStats) {
-            dom.csStats.textContent = `ROUND ${r.round} • ${r.dimName} • RUN TOTAL 🌲 ${r.totalTrees} • ${r.wins}W • ${r.strikes}/${MAX_STRIKE_LOSSES} STRIKES`;
-          }
-          if (dom.csResults) dom.csResults.classList.remove('hidden');
           if (dom.csContinue) dom.csContinue.classList.remove('hidden');
         }
 
@@ -3855,12 +4177,18 @@
           if (!cutscene.active || !cutscene.ended || gameStateMode !== 'cutscene') return;
           SoundFX.unlock();
           if (dom.cutsceneOverlay) dom.cutsceneOverlay.classList.add('hidden');
-          if (cutscene.isFinal) {
-            // Keep the Garbage Bot scene running behind the Game Over screen
-            showGameOverScreen();
+          const next = cutscene.next;
+          if (next === 'gameover') {
+            // keep the scene running behind the Game Over screen
+            realGameOver();
             return;
           }
           cutscene.active = false;
+          if (next === 'garbage') { startGarbageIntro(); return; }
+          if (next === 'gb_start') { startGarbageRound(); return; }
+          if (next === 'promote') { startCountdownSequence(); return; }
+          if (next === 'bossfight') { startBossFight(); return; }
+          if (next === 'credits') { showCredits(); return; }
           gameStateMode = 'round_summary';
           setGameplayHudVisible(true);
           advanceToNextRound();
@@ -3883,6 +4211,8 @@
               dom.csText.classList.toggle('big', step.big);
             }
             if (step.big) SoundFX.playBossBlip(30);
+            if (dom.csSpeaker) dom.csSpeaker.textContent = step.speaker;
+            if (dom.cutsceneOverlay) dom.cutsceneOverlay.dataset.mood = step.mood || CUTSCENE_SETUP[cutscene.kind].mood;
             return;
           }
           const P = cutscene.P;
@@ -3895,7 +4225,27 @@
               cutscene.shake = 0.24;
               SoundFX.playBossShock(step.dur);
               flashScreen(240);
-              showCutsceneBanner('strike', `⚡ STRIKE ${cutscene.results.strikes} / ${MAX_STRIKE_LOSSES} ⚡`);
+              showCutsceneBanner('strike', cutscene.results.strikes
+                ? `⚡ STRIKE ${cutscene.results.strikes} / ${MAX_STRIKE_LOSSES} ⚡`
+                : '⚡ ZAPPED ⚡');
+              break;
+            case 'present':
+              cutscene.bossScale = 1;
+              break;
+            case 'promote':
+              SoundFX.playBossWarpIn();
+              break;
+            case 'boss_fall':
+              SoundFX.playCrunch();
+              cutscene.shake = 0.3;
+              cutscene.bossScale = 1;
+              cutscene.mood = 'dizzy';
+              break;
+            case 'crown':
+              cutscene.crownY = P[1] + 12;
+              break;
+            case 'plant':
+              startPlantingFinale();
               break;
             case 'crusher':
               cutscene.crusherY = P[1] + 16;
@@ -3990,6 +4340,46 @@
             case 'reveal':
               cutscene.crusherY = P[1] + 0.75 + 18 * easeInOut(p);
               break;
+            case 'promote':
+              if (p >= 0.5 && cutscene.playerIsGarbage) {
+                cutscene.playerIsGarbage = false;
+                cutscene.roomba = false;
+                cutscene.shake = 0.25;
+                flashScreen(260);
+                SoundFX.playFizzyOil();
+                showCutsceneBanner('fizzy', '⬆️ PROMOTED ⬆️<small>LUMBERBOT ONCE AGAIN</small>');
+                for (let i = 0; i < 24; i++) {
+                  burstCubes.push({
+                    x: P[0], y: P[1] + 0.6, z: P[2],
+                    vx: (Math.random() - 0.5) * 8, vy: 2 + Math.random() * 6, vz: (Math.random() - 0.5) * 8,
+                    rgb: i % 2 ? [0.99, 0.88, 0.22] : [0.6, 0.9, 1.0], life: 0.7
+                  });
+                }
+              }
+              break;
+            case 'boss_fall':
+              cutscene.bossFall = easeInOut(p);
+              if (Math.random() < 0.4) {
+                burstCubes.push({
+                  x: B[0] + (Math.random() - 0.5) * 1.4, y: B[1] + 2.5 * (1 - cutscene.bossFall * 0.4), z: B[2] + (Math.random() - 0.5) * 1.4,
+                  vx: (Math.random() - 0.5) * 3, vy: 3 + Math.random() * 3, vz: (Math.random() - 0.5) * 3,
+                  rgb: Math.random() < 0.5 ? [0.99, 0.9, 0.3] : [0.3, 0.3, 0.33], life: 0.6
+                });
+              }
+              break;
+            case 'crown':
+              cutscene.crownY = P[1] + 2.1 + (12 - 2.1) * (1 - easeInOut(p));
+              if (p >= 1 && !cutscene.playerCrown) {
+                cutscene.playerCrown = true;
+                cutscene.crownY = null;
+                flashScreen(200);
+                SoundFX.playFizzyOil();
+                showCutsceneBanner('fizzy', '👑 YOU ARE THE NEW BOSS 👑');
+              }
+              break;
+            case 'plant':
+              updatePlantingFinale(p, dt);
+              break;
             case 'nod':
               cutscene.nod = -Math.abs(Math.sin(p * Math.PI * 2)) * 0.16;
               cutscene.armRaise = 0.55 * Math.sin(p * Math.PI);
@@ -4054,6 +4444,10 @@
             }
           }
           cutscene.shake = Math.max(0, cutscene.shake - dt * 0.35);
+          for (const sp of cutscene.saplings) {
+            if (sp.delay > 0) sp.delay -= dt;
+            else sp.g = Math.min(1, sp.g + dt * 0.55);
+          }
           if (gameStateMode !== 'cutscene' || cutscene.ended) {
             cutscene.talking = false;
             return;
@@ -4116,106 +4510,202 @@
           camTarget[2] = cutscene.camLook[2];
         }
 
-        // ---------- 6) Cutscene voxel actors ----------
-        function drawCutsceneActors(n, now) {
-          const W = (x, y, z, sx, sy, sz, rgb, yaw) => {
-            if (n < MAX_DYN_VOXELS) writeVoxel(dynInstanceData, n++, x, y, z, sx, sy, sz, rgb, yaw);
+        // ---------- 6) Voxel actors (shared by cutscenes and special modes) ----------
+        function makeWriter(start) {
+          const w = {
+            n: start,
+            put(x, y, z, sx, sy, sz, rgb, yaw) {
+              if (w.n < MAX_DYN_VOXELS) writeVoxel(dynInstanceData, w.n++, x, y, z, sx, sy, sz, rgb, yaw);
+            }
           };
-          const { P, B } = cutscene;
-          const dim = DIMENSIONS[currentDimIndex];
-          const accentRgb = hexToRgb(dim.accentColor);
+          return w;
+        }
 
-          // --- Boss Bot ---
-          const s = cutscene.bossScale;
-          const by = cutscene.bossYaw;
+        // pose: { talking, mood: 'angry'|'happy'|'dizzy', armRaise, slam, nod, pedestal, buttonDown, fall, hurt }
+        function drawBossModel(w, B, by, s, pose, now) {
+          if (s <= 0.02) return;
           const F = [-Math.sin(by), -Math.cos(by)];
           const R = [Math.cos(by), -Math.sin(by)];
           const L = (r, u, f) => [B[0] + (R[0] * r + F[0] * f) * s, B[1] + u * s, B[2] + (R[1] * r + F[1] * f) * s];
           const box = (r, u, f, sx, sy, sz, rgb) => {
             const p = L(r, u, f);
-            W(p[0], p[1], p[2], sx * s, sy * s, sz * s, rgb, by);
+            w.put(p[0], p[1], p[2], sx * s, sy * s, sz * s, rgb, by);
           };
+          const hurt = pose.hurt > 0 && Math.floor(now / 50) % 2 === 0;
+          const crimson = hurt ? [1, 1, 1] : [0.78, 0.12, 0.15];
+          const crimsonDark = [0.5, 0.07, 0.1];
+          const steel = [0.26, 0.29, 0.36];
+          const steelLight = [0.46, 0.5, 0.58];
+          const gold = [0.99, 0.8, 0.2];
+          const fall = pose.fall || 0;
+          const sink = -fall * 0.75;
+          const lean = fall * 0.35;
+          const bob = (pose.talking ? Math.abs(Math.sin(now * 0.016)) * 0.06 : Math.sin(now * 0.003) * 0.03) + sink;
+          const mood = pose.mood || 'angry';
 
+          // Treads + hips
+          box(-0.62, 0.3, 0, 0.5, 0.6, 1.5, [0.12, 0.13, 0.16]);
+          box(0.62, 0.3, 0, 0.5, 0.6, 1.5, [0.12, 0.13, 0.16]);
+          box(-0.62, 0.3, 0.78, 0.42, 0.42, 0.1, steelLight);
+          box(0.62, 0.3, 0.78, 0.42, 0.42, 0.1, steelLight);
+          box(0, 0.78 + sink * 0.4, 0, 1.45, 0.36, 1.05, steel);
+          // Torso, chest plate, necktie, badge
+          box(0, 1.62 + bob, lean * 0.5, 1.75, 1.32, 1.12, crimson);
+          box(0, 1.66 + bob, 0.57 + lean * 0.5, 1.15, 0.8, 0.06, crimsonDark);
+          box(0, 2.18 + bob, 0.61 + lean * 0.5, 0.26, 0.16, 0.08, gold);
+          box(0, 1.8 + bob, 0.62 + lean * 0.5, 0.2, 0.66, 0.06, gold);
+          box(-0.42, 2.02 + bob, 0.61 + lean * 0.5, 0.2, 0.2, 0.06, [0.95, 0.95, 0.65]);
+          // Shoulders + left arm
+          box(-1.08, 2.14 + bob, lean * 0.5, 0.62, 0.42, 0.82, steelLight);
+          box(1.08, 2.14 + bob, lean * 0.5, 0.62, 0.42, 0.82, steelLight);
+          box(-1.1, 1.45 + bob, 0.05 + lean, 0.4, 1.05, 0.42, crimson);
+          box(-1.1, 0.82 + bob, 0.08 + lean, 0.46, 0.38, 0.46, steel);
+          // Right (action) arm
+          const a = pose.armRaise || 0, sl = pose.slam || 0;
+          const lerp = (x, y, t) => x + (y - x) * t;
+          const armU = lerp(lerp(1.45, 2.95, a), 1.95, sl);
+          const armF = lerp(lerp(0.05, 0.25, a), 0.98, sl) + lean;
+          const armR = lerp(1.1, 1.02, Math.max(a, sl));
+          const fistOff = lerp(lerp(-0.62, 0.62, a), -0.62, sl);
+          box(armR, armU + bob, armF, 0.4, 1.05, 0.42, crimson);
+          box(armR, armU + fistOff + bob, armF, 0.48, 0.4, 0.48, steel);
+          if (mood === 'happy' && a > 0.3) box(armR, armU + fistOff + 0.32 + bob, armF + 0.08, 0.14, 0.28, 0.14, steel);
+          if (pose.holding) box(armR, armU + fistOff + 0.38 + bob, armF, 0.42, 0.42, 0.42, pose.holding);
+          // Head
+          const hy = 2.95 + bob + (pose.nod || 0);
+          const hf = lean * 1.6;
+          box(0, 2.42 + bob, hf * 0.5, 0.5, 0.22, 0.5, steel);
+          box(0, hy, hf, 1.25, 0.95, 1.05, steel);
+          box(0, hy, 0.535 + hf, 1.05, 0.75, 0.04, [0.15, 0.17, 0.21]);
+          let eyeRgb = mood === 'happy' ? [0.99, 0.86, 0.3] : [1.0, 0.22, 0.12];
+          if (mood === 'dizzy') eyeRgb = Math.floor(now / 140) % 2 ? [0.6, 0.6, 0.65] : [0.25, 0.25, 0.3];
+          box(-0.27, hy + 0.08, 0.57 + hf, 0.26, 0.15, 0.06, eyeRgb);
+          box(0.27, hy + 0.08, 0.57 + hf, 0.26, 0.15, 0.06, eyeRgb);
+          const browRgb = [0.95, 0.2, 0.18];
+          if (mood === 'angry') {
+            box(-0.17, hy + 0.21, 0.58 + hf, 0.2, 0.09, 0.06, browRgb);
+            box(-0.38, hy + 0.28, 0.58 + hf, 0.2, 0.09, 0.06, browRgb);
+            box(0.17, hy + 0.21, 0.58 + hf, 0.2, 0.09, 0.06, browRgb);
+            box(0.38, hy + 0.28, 0.58 + hf, 0.2, 0.09, 0.06, browRgb);
+          } else {
+            box(-0.27, hy + 0.3, 0.58 + hf, 0.34, 0.08, 0.06, steelLight);
+            box(0.27, hy + 0.3, 0.58 + hf, 0.34, 0.08, 0.06, steelLight);
+          }
+          const jawOpen = pose.talking ? Math.abs(Math.sin(now * 0.02)) * 0.12 : (mood === 'dizzy' ? 0.1 : 0);
+          box(0, hy - 0.22, 0.56 + hf, 0.62, 0.07 + jawOpen, 0.05, [0.04, 0.04, 0.06]);
+          box(0, hy - 0.34 - jawOpen * 0.5, 0.57 + hf, 0.72, 0.13, 0.05, steelLight);
+          // Antenna with blinking light
+          box(0, hy + 0.62, hf, 0.08, 0.32, 0.08, steelLight);
+          box(0, hy + 0.84, hf, 0.17, 0.17, 0.17, Math.floor(now / 350) % 2 ? [1, 0.2, 0.15] : [0.35, 0.06, 0.06]);
+          if (mood === 'dizzy') {
+            for (let k = 0; k < 3; k++) {
+              const ang = now * 0.008 + (k * Math.PI * 2) / 3;
+              const p = L(Math.cos(ang) * 0.7, hy + 0.75, hf + Math.sin(ang) * 0.7);
+              w.put(p[0], p[1], p[2], 0.2 * s, 0.2 * s, 0.2 * s, [0.99, 0.94, 0.35], ang);
+            }
+          }
+
+          if (pose.pedestal) {
+            box(1.05, 0.55, 1.05, 0.62, 1.1, 0.62, steel);
+            box(1.05, 1.13, 1.05, 0.7, 0.08, 0.7, [0.98, 0.8, 0.12]);
+            box(1.05, 1.22 - (pose.buttonDown ? 0.07 : 0), 1.05, 0.42, 0.14, 0.42, pose.buttonDown ? [1, 0.45, 0.35] : [0.95, 0.12, 0.12]);
+          }
+        }
+
+        // opts: { can, stunned, bag (0..5), sparky, bagMax }
+        function drawGarbageBotModel(w, x, y, z, yaw, shellRgb, eyeRgb, now, opts = {}) {
+          const f = [-Math.sin(yaw), -Math.cos(yaw)];
+          const rr = [Math.cos(yaw), -Math.sin(yaw)];
+          for (let k = 0; k < 3; k++) {
+            w.put(x, y + 0.2, z, 1.25, 0.28, 0.72, shellRgb, yaw + (k * Math.PI) / 3);
+            w.put(x, y + 0.37, z, 1.0, 0.06, 0.58, [0.58, 0.61, 0.67], yaw + (k * Math.PI) / 3);
+          }
+          w.put(x + f[0] * 0.52, y + 0.18, z + f[1] * 0.52, 0.86, 0.2, 0.12, [0.08, 0.08, 0.1], yaw);
+          w.put(x + f[0] * 0.3 + rr[0] * 0.16, y + 0.43, z + f[1] * 0.3 + rr[1] * 0.16, 0.18, 0.06, 0.12, eyeRgb, yaw);
+          w.put(x + f[0] * 0.3 - rr[0] * 0.16, y + 0.41, z + f[1] * 0.3 - rr[1] * 0.16, 0.18, 0.06, 0.12, eyeRgb, yaw);
+          w.put(x, y + 0.43, z, 0.13, 0.06, 0.13, Math.floor(now / 500) % 2 ? [0.3, 0.95, 0.4] : [0.95, 0.25, 0.2], yaw);
+          if (opts.can) {
+            w.put(x - f[0] * 0.25, y + 0.6, z - f[1] * 0.25, 0.3, 0.34, 0.3, [0.42, 0.5, 0.44], yaw);
+            w.put(x - f[0] * 0.25, y + 0.8, z - f[1] * 0.25, 0.36, 0.06, 0.36, [0.55, 0.62, 0.56], yaw);
+          }
+          if (opts.bag !== undefined) {
+            const fill = opts.bag / (opts.bagMax || 5);
+            const full = opts.bag >= (opts.bagMax || 5);
+            w.put(x - f[0] * 0.22, y + 0.46 + fill * 0.22, z - f[1] * 0.22, 0.3 + fill * 0.3, 0.1 + fill * 0.44, 0.3 + fill * 0.3,
+              full && Math.floor(now / 200) % 2 ? [0.9, 0.25, 0.2] : [0.1, 0.1, 0.12], yaw);
+          }
+          const bx = x + f[0] * 0.45 + rr[0] * 0.45, bz = z + f[1] * 0.45 + rr[1] * 0.45;
+          const spin = now * 0.02;
+          w.put(bx, y + 0.07, bz, 0.5, 0.03, 0.06, [0.35, 0.35, 0.38], spin);
+          w.put(bx, y + 0.07, bz, 0.5, 0.03, 0.06, [0.35, 0.35, 0.38], spin + Math.PI / 2);
+          if (opts.stunned) {
+            for (let s = 0; s < 3; s++) {
+              const ang = now * 0.008 + (s * Math.PI * 2) / 3;
+              w.put(x + Math.cos(ang) * 0.45, y + 0.95, z + Math.sin(ang) * 0.45, 0.14, 0.14, 0.14, [0.99, 0.94, 0.35], ang);
+            }
+          }
+          if (opts.sparky) {
+            for (let s = 0; s < 3; s++) {
+              w.put(x + (Math.random() - 0.5) * 1.1, y + 0.3 + Math.random() * 0.6, z + (Math.random() - 0.5) * 1.1,
+                0.08, 0.3, 0.08, Math.random() < 0.5 ? [0.4, 0.9, 1] : [1, 0.95, 0.4], Math.random() * 6);
+            }
+          }
+        }
+
+        function drawCrown(w, x, y, z, yaw) {
+          const gold = [0.99, 0.8, 0.18];
+          w.put(x, y, z, 0.62, 0.14, 0.62, gold, yaw);
+          for (let k = 0; k < 4; k++) {
+            const ang = yaw + k * Math.PI / 2 + Math.PI / 4;
+            w.put(x + Math.cos(ang) * 0.24, y + 0.17, z + Math.sin(ang) * 0.24, 0.12, 0.22, 0.12, gold, ang);
+          }
+          w.put(x, y + 0.1, z, 0.16, 0.16, 0.16, [0.9, 0.15, 0.25], yaw);
+        }
+
+        function drawSapling(w, sp, trunkRgb, leafRgb) {
+          const g = sp.g;
+          if (g <= 0.01) return;
+          const h = 0.25 + g * 1.9;
+          w.put(sp.x, sp.y + h * 0.5, sp.z, 0.22 + g * 0.3, h, 0.22 + g * 0.3, trunkRgb, 0);
+          w.put(sp.x, sp.y + h + 0.3 * g, sp.z, 0.4 + g * 1.6, 0.35 + g * 0.9, 0.4 + g * 1.6, leafRgb, 0);
+          if (g > 0.6) w.put(sp.x, sp.y + h + 0.95 * g, sp.z, 0.3 + g * 0.8, 0.3 + g * 0.5, 0.3 + g * 0.8, leafRgb, 0);
+        }
+
+        function drawCutsceneActors(n, now) {
+          const w = makeWriter(n);
+          const W = w.put;
+          const { P, B } = cutscene;
+          const dim = activeDim();
+          const accentRgb = hexToRgb(dim.accentColor);
+          const s = cutscene.bossScale;
+          const by = cutscene.bossYaw;
+          const F = [-Math.sin(by), -Math.cos(by)];
+          const R = [Math.cos(by), -Math.sin(by)];
+          const L = (r, u, f) => [B[0] + (R[0] * r + F[0] * f) * s, B[1] + u * s, B[2] + (R[1] * r + F[1] * f) * s];
+
+          // --- Boss Bot (and teleport beam) ---
           if (cutscene.beam > 0.02) {
-            const w = 1.5 * cutscene.beam;
-            W(B[0], B[1] + 9, B[2], w, 18, w, [0.72, 0.95, 1.0], by);
-            W(B[0], B[1] + 9, B[2], w * 0.45, 18, w * 0.45, [1, 1, 1], by);
+            const bw = 1.5 * cutscene.beam;
+            W(B[0], B[1] + 9, B[2], bw, 18, bw, [0.72, 0.95, 1.0], by);
+            W(B[0], B[1] + 9, B[2], bw * 0.45, 18, bw * 0.45, [1, 1, 1], by);
             for (let k = 0; k < 6; k++) {
               const ang = now * 0.006 + (k / 6) * Math.PI * 2;
               W(B[0] + Math.cos(ang) * 1.4, B[1] + 0.4 + ((now * 0.004 + k) % 3), B[2] + Math.sin(ang) * 1.4, 0.2, 0.2, 0.2, [0.75, 0.95, 1], ang);
             }
           }
+          const pedestal = cutscene.kind === 'shock' || cutscene.kind === 'fired' || cutscene.kind === 'fight_lost';
+          drawBossModel(w, B, by, s, {
+            talking: cutscene.talking && (!dom.csSpeaker || dom.csSpeaker.textContent === BOSS_SPEAKER),
+            mood: cutscene.mood,
+            armRaise: cutscene.armRaise,
+            slam: cutscene.slam,
+            nod: cutscene.nod,
+            pedestal,
+            buttonDown: cutscene.buttonDown,
+            fall: cutscene.bossFall
+          }, now);
 
-          if (s > 0.02) {
-            const crimson = [0.78, 0.12, 0.15];
-            const crimsonDark = [0.5, 0.07, 0.1];
-            const steel = [0.26, 0.29, 0.36];
-            const steelLight = [0.46, 0.5, 0.58];
-            const gold = [0.99, 0.8, 0.2];
-            const bob = (cutscene.talking ? Math.abs(Math.sin(now * 0.016)) * 0.06 : Math.sin(now * 0.003) * 0.03);
-            const angry = cutscene.mood === 'angry';
-
-            // Treads + hips
-            box(-0.62, 0.3, 0, 0.5, 0.6, 1.5, [0.12, 0.13, 0.16]);
-            box(0.62, 0.3, 0, 0.5, 0.6, 1.5, [0.12, 0.13, 0.16]);
-            box(-0.62, 0.3, 0.78, 0.42, 0.42, 0.1, steelLight);
-            box(0.62, 0.3, 0.78, 0.42, 0.42, 0.1, steelLight);
-            box(0, 0.78, 0, 1.45, 0.36, 1.05, steel);
-            // Torso, chest plate, necktie, badge
-            box(0, 1.62 + bob, 0, 1.75, 1.32, 1.12, crimson);
-            box(0, 1.66 + bob, 0.57, 1.15, 0.8, 0.06, crimsonDark);
-            box(0, 2.18 + bob, 0.61, 0.26, 0.16, 0.08, gold);
-            box(0, 1.8 + bob, 0.62, 0.2, 0.66, 0.06, gold);
-            box(-0.42, 2.02 + bob, 0.61, 0.2, 0.2, 0.06, [0.95, 0.95, 0.65]);
-            // Shoulders + left arm
-            box(-1.08, 2.14 + bob, 0, 0.62, 0.42, 0.82, steelLight);
-            box(1.08, 2.14 + bob, 0, 0.62, 0.42, 0.82, steelLight);
-            box(-1.1, 1.45 + bob, 0.05, 0.4, 1.05, 0.42, crimson);
-            box(-1.1, 0.82 + bob, 0.08, 0.46, 0.38, 0.46, steel);
-            // Right (button-slamming) arm
-            const a = cutscene.armRaise, sl = cutscene.slam;
-            const lerp = (x, y, t) => x + (y - x) * t;
-            const armU = lerp(lerp(1.45, 2.95, a), 1.95, sl);
-            const armF = lerp(lerp(0.05, 0.25, a), 0.98, sl);
-            const armR = lerp(1.1, 1.02, Math.max(a, sl));
-            const fistOff = lerp(lerp(-0.62, 0.62, a), -0.62, sl);
-            box(armR, armU + bob, armF, 0.4, 1.05, 0.42, crimson);
-            box(armR, armU + fistOff + bob, armF, 0.48, 0.4, 0.48, steel);
-            if (!angry && a > 0.3) box(armR, armU + fistOff + 0.32 + bob, armF + 0.08, 0.14, 0.28, 0.14, steel); // thumbs up
-            // Head
-            const hy = 2.95 + bob + cutscene.nod;
-            box(0, 2.42 + bob, 0, 0.5, 0.22, 0.5, steel);
-            box(0, hy, 0, 1.25, 0.95, 1.05, steel);
-            box(0, hy, 0.535, 1.05, 0.75, 0.04, [0.15, 0.17, 0.21]);
-            const eyeRgb = angry ? [1.0, 0.22, 0.12] : [0.99, 0.86, 0.3];
-            box(-0.27, hy + 0.08, 0.57, 0.26, 0.15, 0.06, eyeRgb);
-            box(0.27, hy + 0.08, 0.57, 0.26, 0.15, 0.06, eyeRgb);
-            const browRgb = [0.95, 0.2, 0.18];
-            if (angry) {
-              box(-0.17, hy + 0.21, 0.58, 0.2, 0.09, 0.06, browRgb);
-              box(-0.38, hy + 0.28, 0.58, 0.2, 0.09, 0.06, browRgb);
-              box(0.17, hy + 0.21, 0.58, 0.2, 0.09, 0.06, browRgb);
-              box(0.38, hy + 0.28, 0.58, 0.2, 0.09, 0.06, browRgb);
-            } else {
-              box(-0.27, hy + 0.3, 0.58, 0.34, 0.08, 0.06, steelLight);
-              box(0.27, hy + 0.3, 0.58, 0.34, 0.08, 0.06, steelLight);
-            }
-            const jawOpen = cutscene.talking ? Math.abs(Math.sin(now * 0.02)) * 0.12 : 0;
-            box(0, hy - 0.22, 0.56, 0.62, 0.07 + jawOpen, 0.05, [0.04, 0.04, 0.06]);
-            box(0, hy - 0.34 - jawOpen * 0.5, 0.57, 0.72, 0.13, 0.05, steelLight);
-            // Antenna with blinking light
-            box(0, hy + 0.62, 0, 0.08, 0.32, 0.08, steelLight);
-            box(0, hy + 0.84, 0, 0.17, 0.17, 0.17, Math.floor(now / 350) % 2 ? [1, 0.2, 0.15] : [0.35, 0.06, 0.06]);
-
-            // Shock button pedestal (last place only)
-            if (cutscene.kind === 'shock' || cutscene.kind === 'fired') {
-              box(1.05, 0.55, 1.05, 0.62, 1.1, 0.62, steel);
-              box(1.05, 1.13, 1.05, 0.7, 0.08, 0.7, [0.98, 0.8, 0.12]);
-              box(1.05, 1.22 - (cutscene.buttonDown ? 0.07 : 0), 1.05, 0.42, 0.14, 0.42, cutscene.buttonDown ? [1, 0.45, 0.35] : [0.95, 0.12, 0.12]);
-            }
-          }
-
-          // --- Player Lumberbot ---
+          // --- Player ---
           const pYaw = cutscene.playerYaw;
           if (!cutscene.playerHidden) {
             let jx = 0, jy = 0, jz = 0;
@@ -4225,26 +4715,31 @@
               jz = (Math.random() - 0.5) * 0.22;
             }
             const flick = Math.floor(now / 60) % 2 === 0;
-            const bodyRgb = cutscene.shocking
-              ? (flick ? [0.7, 0.95, 1.0] : [1.0, 0.97, 0.55])
-              : cutscene.sooty ? [0.3, 0.3, 0.33]
-              : cutscene.playerGold ? [0.99, 0.84, 0.18] : [0.88, 0.91, 0.95];
-            const proxy = {
-              pos: [P[0] + jx, P[1] + jy, P[2] + jz],
-              yaw: pYaw,
-              swingTimer: 0,
-              swingDuration: 0.32,
-              stunTimer: (cutscene.shocking || cutscene.sooty) ? 1 : 0
-            };
-            if (n + 16 < MAX_DYN_VOXELS) {
-              n = drawLumberbotVoxelModel(n, proxy, bodyRgb, cutscene.shocking && flick ? [1, 1, 1] : accentRgb,
-                hexToRgb(AXES[playerAxeIndex].color), false, now, false);
+            if (cutscene.playerIsGarbage) {
+              drawGarbageBotModel(w, P[0] + jx, P[1] + jy, P[2] + jz, pYaw, [0.2, 0.22, 0.26], accentRgb, now, { can: true, stunned: cutscene.shocking });
+            } else {
+              const bodyRgb = cutscene.shocking
+                ? (flick ? [0.7, 0.95, 1.0] : [1.0, 0.97, 0.55])
+                : cutscene.sooty ? [0.3, 0.3, 0.33]
+                : cutscene.playerGold ? [0.99, 0.84, 0.18] : [0.88, 0.91, 0.95];
+              const proxy = {
+                pos: [P[0] + jx, P[1] + jy, P[2] + jz],
+                yaw: pYaw,
+                swingTimer: 0,
+                swingDuration: 0.32,
+                stunTimer: (cutscene.shocking || cutscene.sooty) ? 1 : 0
+              };
+              if (w.n + 16 < MAX_DYN_VOXELS) {
+                w.n = drawLumberbotVoxelModel(w.n, proxy, bodyRgb, cutscene.shocking && flick ? [1, 1, 1] : accentRgb,
+                  hexToRgb(AXES[playerAxeIndex].color), false, now, false);
+              }
+              if (cutscene.playerCrown) drawCrown(w, P[0], P[1] + 1.9, P[2], pYaw);
             }
 
             // Lightning: button → player, plus crackling aura
             if (cutscene.shocking && s > 0.02) {
               const from = L(1.05, 1.3, 1.05);
-              const to = [P[0], P[1] + 1.1, P[2]];
+              const to = [P[0], P[1] + (cutscene.playerIsGarbage ? 0.4 : 1.1), P[2]];
               const segs = 10;
               for (let k = 0; k <= segs; k++) {
                 const t = k / segs;
@@ -4264,6 +4759,7 @@
               }
             }
           }
+          if (cutscene.crownY !== null) drawCrown(w, P[0], cutscene.crownY, P[2], now * 0.004);
 
           // --- Hydraulic crusher ---
           if (cutscene.crusherY !== null && cutscene.crusherY < P[1] + 30) {
@@ -4278,33 +4774,14 @@
             W(P[0], cy + 1.5 + 10, P[2], 0.6, 20, 0.6, [0.6, 0.62, 0.67], pYaw);
           }
 
-          // --- Garbage Bot (recommissioned Roomba) ---
+          // --- Garbage Bot (freshly recommissioned) ---
           if (cutscene.roomba) {
             const ang = cutscene.roombaAngle;
             const rx = P[0] + Math.cos(ang) * 0.55;
             const rz = P[2] + Math.sin(ang) * 0.55;
             const ry = surfaceOr(rx, rz, P[1]);
             const tx = -Math.sin(ang), tz = Math.cos(ang);
-            const ryaw = Math.atan2(-tx, -tz);
-            const f = [-Math.sin(ryaw), -Math.cos(ryaw)];
-            const rr = [Math.cos(ryaw), -Math.sin(ryaw)];
-            for (let k = 0; k < 3; k++) {
-              W(rx, ry + 0.2, rz, 1.25, 0.28, 0.72, [0.2, 0.22, 0.26], ryaw + (k * Math.PI) / 3);
-              W(rx, ry + 0.37, rz, 1.0, 0.06, 0.58, [0.58, 0.61, 0.67], ryaw + (k * Math.PI) / 3);
-            }
-            W(rx + f[0] * 0.52, ry + 0.18, rz + f[1] * 0.52, 0.86, 0.2, 0.12, [0.08, 0.08, 0.1], ryaw);
-            // droopy old visor eyes
-            W(rx + f[0] * 0.3 + rr[0] * 0.16, ry + 0.43, rz + f[1] * 0.3 + rr[1] * 0.16, 0.18, 0.06, 0.12, accentRgb, ryaw);
-            W(rx + f[0] * 0.3 - rr[0] * 0.16, ry + 0.41, rz + f[1] * 0.3 - rr[1] * 0.16, 0.18, 0.06, 0.12, accentRgb, ryaw);
-            W(rx, ry + 0.43, rz, 0.13, 0.06, 0.13, Math.floor(now / 500) % 2 ? [0.3, 0.95, 0.4] : [0.95, 0.25, 0.2], ryaw);
-            // tiny trash can riding on top
-            W(rx - f[0] * 0.25, ry + 0.6, rz - f[1] * 0.25, 0.3, 0.34, 0.3, [0.42, 0.5, 0.44], ryaw);
-            W(rx - f[0] * 0.25, ry + 0.8, rz - f[1] * 0.25, 0.36, 0.06, 0.36, [0.55, 0.62, 0.56], ryaw);
-            // spinning side brush
-            const bx = rx + f[0] * 0.45 + rr[0] * 0.45, bz = rz + f[1] * 0.45 + rr[1] * 0.45;
-            const spin = now * 0.02;
-            W(bx, ry + 0.07, bz, 0.5, 0.03, 0.06, [0.35, 0.35, 0.38], spin);
-            W(bx, ry + 0.07, bz, 0.5, 0.03, 0.06, [0.35, 0.35, 0.38], spin + Math.PI / 2);
+            drawGarbageBotModel(w, rx, ry, rz, Math.atan2(-tx, -tz), [0.2, 0.22, 0.26], accentRgb, now, { can: true });
           }
 
           // --- Bottle of Fizzy Oil ---
@@ -4316,7 +4793,14 @@
             W(b.x, b.y + 0.5, b.z, 0.18, 0.08, 0.18, [0.92, 0.15, 0.15], b.spin);
           }
 
-          return n;
+          // --- Saplings (finale) ---
+          if (cutscene.saplings.length) {
+            const trunkRgb = hexToRgb(dim.trunkColor || '#78350f');
+            const leaf = hexToRgb((dim.canopyColors && dim.canopyColors[0]) || '#22c55e');
+            for (const sp of cutscene.saplings) drawSapling(w, sp, trunkRgb, leaf);
+          }
+
+          return w.n;
         }
 
         if (dom.csContinue) {
@@ -4325,6 +4809,1125 @@
         window.addEventListener('keydown', (e) => {
           if (e.code === 'Enter' || e.code === 'NumpadEnter') onCutsceneContinue();
         });
+
+        // ==========================================
+        // 7c. ROUND STARTS, SPECIAL ARENAS & EXTRA ENDINGS
+        // ==========================================
+        let arena = 'island';        // 'island' | 'office' | 'bossfight'
+        let runDifficulty = 0;       // +1 per 1st-place win, resets each run
+        let runQuiet = true;
+        let roundStunHits = 0;
+
+        const OFFICE_DIM = {
+          id: 'office',
+          name: "BOSS'S OFFICE",
+          accentColor: '#94a3b8',
+          physicsLabel: 'SANITATION DEPT.',
+          gravityScale: 1.0,
+          friction: 0.8,
+          windX: 0,
+          windZ: 0,
+          skyTop: '#0f172a',
+          skyBottom: '#334155',
+          fogColor: '#1e293b',
+          fogDensity: 0.012,
+          seaLevel: -30,
+          seaColor: '#0f172a',
+          hazardLava: false,
+          trunkColor: '#78350f',
+          canopyColors: ['#22c55e'],
+          particleColor: '#64748b',
+          particleBehavior: 'float_motes',
+          particleSize: 1.4,
+          bird: { name: '', bodyColor: '#ffffff', wingColor: '#ffffff', crestColor: '#ffffff', seedColor: '#ffffff', scale: 1 }
+        };
+
+        function activeDim() {
+          return arena === 'office' ? OFFICE_DIM : DIMENSIONS[currentDimIndex];
+        }
+        function botSpeedMult() { return 1 + runDifficulty * 0.1; }
+        function botChopMult() { return 1 + runDifficulty * 0.14; }
+
+        let lbHeaderDefaults = null;
+        function setLeaderboardHeader(left, right) {
+          const spans = document.querySelectorAll('#top-hud .lb-header span');
+          if (spans.length < 2) return;
+          if (!lbHeaderDefaults) lbHeaderDefaults = [spans[0].textContent, spans[1].textContent];
+          spans[0].textContent = left;
+          spans[1].textContent = right;
+        }
+        function restoreIslandHud() {
+          if (lbHeaderDefaults) setLeaderboardHeader(lbHeaderDefaults[0], lbHeaderDefaults[1]);
+          if (dom.topHud) dom.topHud.classList.remove('hidden');
+          if (dom.bossHud) dom.bossHud.classList.add('hidden');
+          if (dom.stunLabel) dom.stunLabel.textContent = 'STUN';
+          if (dom.btnStun) dom.btnStun.classList.remove('cooldown');
+          if (dom.fizzyPill) dom.fizzyPill.classList.remove('active');
+        }
+
+        // ---------- A) Every round: bots drop in during 3-2-1-CHOP with a clear view ----------
+        const DROP_HEIGHT = 16;
+        const dropIn = { active: false, t: 0, entries: [] };
+
+        function beginRoundCountdown() {
+          arena = 'island';
+          roundStunHits = 0;
+          restoreIslandHud();
+
+          // Spawn at the centre, facing the direction with the most open view behind the camera
+          player.pos[0] = 0;
+          player.pos[2] = 0;
+          snapPlayerToSafeGround();
+          let bestYaw = 0, bestH = Infinity;
+          for (let k = 0; k < 8; k++) {
+            const yaw = (k / 8) * Math.PI * 2;
+            let h = -Infinity;
+            for (const d of [4, 7, 11]) h = Math.max(h, surfaceOr(Math.sin(yaw) * d, Math.cos(yaw) * d, -5));
+            if (h < bestH) { bestH = h; bestYaw = yaw; }
+          }
+          player.yaw = bestYaw;
+          player.pitch = -0.22;
+          const backX = Math.sin(bestYaw), backZ = Math.cos(bestYaw);
+          hideFloraNearSegment(0, 0, backX * 13, backZ * 13, 2.3);
+          hideFloraNearSegment(0, 0, -backX * 3.5, -backZ * 3.5, 1.7);
+
+          dropIn.entries = [{ e: player, ground: player.pos[1], land: 3.0, landed: false }]
+            .concat(rivalBots.map((b, i) => ({ e: b, ground: b.pos[1], land: 1.4 + i * 0.5, landed: false })));
+          dropIn.entries.forEach((d) => { d.e.pos[1] = d.ground + DROP_HEIGHT; });
+          dropIn.t = 0;
+          dropIn.active = true;
+          player.isThrusting = true;
+          player.vel[0] = 0; player.vel[1] = 0; player.vel[2] = 0;
+
+          camEye[0] = backX * 9;
+          camEye[1] = player.pos[1] + 6;
+          camEye[2] = backZ * 9;
+
+          setGameplayHudVisible(true);
+          if (dom.shiftLockIcon) dom.shiftLockIcon.textContent = '🔒';
+          if (dom.shiftLockText) {
+            const lockSecs = Math.max(0, Math.ceil(lockRemaining));
+            dom.shiftLockText.textContent = `LOCKED ${Math.floor(lockSecs / 60)}:${String(lockSecs % 60).padStart(2, '0')}`;
+          }
+          gameStateMode = 'countdown';
+          countdownTimer = 3.65;
+          lastCountdownBeep = 4;
+          if (dom.countdownOverlay) dom.countdownOverlay.classList.remove('hidden');
+          if (dom.countdownText) {
+            dom.countdownText.classList.remove('chop-go');
+            dom.countdownText.textContent = '3';
+          }
+        }
+
+        function updateDropIn(dt, forceLand) {
+          if (!dropIn.active) return;
+          dropIn.t += dt;
+          let allLanded = true;
+          for (const d of dropIn.entries) {
+            const p = forceLand ? 1 : clamp01(dropIn.t / d.land);
+            const eased = 1 - Math.pow(1 - p, 2.2);
+            d.e.pos[1] = d.ground + DROP_HEIGHT * (1 - eased);
+            if (p >= 1 && !d.landed) {
+              d.landed = true;
+              d.e.pos[1] = d.ground;
+              for (let i = 0; i < 10; i++) {
+                burstCubes.push({
+                  x: d.e.pos[0], y: d.ground + 0.2, z: d.e.pos[2],
+                  vx: (Math.random() - 0.5) * 6, vy: 1.5 + Math.random() * 2.5, vz: (Math.random() - 0.5) * 6,
+                  rgb: [0.8, 0.8, 0.78], life: 0.5
+                });
+              }
+              if (d.e === player) {
+                player.isThrusting = false;
+                player.onGround = true;
+                SoundFX.playSlam();
+              }
+            }
+            if (!d.landed) allLanded = false;
+          }
+          if (allLanded) dropIn.active = false;
+        }
+
+        function roundStartMessage() {
+          const dim = DIMENSIONS[currentDimIndex];
+          if (fizzyOilTimer > 0) return `🍾 FIZZY OIL 2X SPEED! ROUND ${roundNumber}: ${dim.name}`;
+          if (runDifficulty > 0 && roundNumber > 1) return `⚠️ RIVAL BOTS UPGRADED (LV ${runDifficulty + 1}) • ROUND ${roundNumber}: ${dim.name}`;
+          return `ROUND ${roundNumber}: ${dim.name} • CHOP MORE TREES THAN THE BOTS!`;
+        }
+
+        // ---------- B) Garbage Bot mode (the boss's office) ----------
+        const OFFICE_HALF = 13.3;
+        const DUMPSTER = { x: 0, z: 12.0, r: 2.9 };
+        const DESK_Z = -9.9;
+        const BOSS_SPOT = [0, 0.5, -11.9];
+        const GB_BAG_MAX = 5;
+        const GB_TIME = 60;
+        const GB_STUN_CD = 7;
+        const GB_STUN_TIME = 3.5;
+        const GB_PLAYER_SPEED = 6.4;
+        const GB_RIVAL_SPEED = 5.1;
+
+        const garbageMode = {
+          timeLeft: GB_TIME,
+          countdown: 0,
+          lastCount: 0,
+          throwT: 0,
+          throwAnim: 0,
+          nextHeld: 0,
+          pieces: [],
+          flying: [],
+          stunCd: 0,
+          endT: 0,
+          bag: 0,
+          dumped: 0,
+          vel: [0, 0],
+          facing: 0,
+          fullWarned: false,
+          boardT: 0
+        };
+
+        const GARBAGE_COLORS = [[0.85, 0.15, 0.15], [0.95, 0.95, 0.92], [0.98, 0.86, 0.2], [0.62, 0.42, 0.22], [0.2, 0.62, 0.3], [0.1, 0.1, 0.12]];
+
+        function buildOffice() {
+          heightMap.clear();
+          validGroundCoords = [];
+          floraNodes = [];
+          standingTreeCount = 0;
+          worldVoxelCount = 0;
+          fallingSeeds.length = 0;
+          growingTrees.length = 0;
+          burstCubes.length = 0;
+          stunRings.length = 0;
+          seismicSlams.length = 0;
+          guardianBird.active = false;
+
+          const put = (x, y, z, sx, sy, sz, hex) => {
+            if (worldVoxelCount < MAX_WORLD_VOXELS) writeVoxel(worldInstanceData, worldVoxelCount++, x, y, z, sx, sy, sz, hexToRgb(hex), 0);
+          };
+          for (let x = -15; x <= 15; x++) {
+            for (let z = -15; z <= 15; z++) {
+              const wall = Math.abs(x) === 15 || Math.abs(z) === 15;
+              if (!wall) {
+                heightMap.set(`${x},${z}`, 0);
+                const aisle = x === 0 && z > DESK_Z + 1;
+                put(x, 0, z, 1, 1, 1, aisle ? '#64748b' : ((x + z) & 1 ? '#3b4a5e' : '#34425a'));
+              } else {
+                put(x, 0, z, 1, 1, 1, '#1e293b');
+                for (let y = 1; y <= 6; y++) {
+                  const window = Math.abs(x) === 15 && (y === 3 || y === 4) && Math.abs(z) % 4 < 2;
+                  put(x, y, z, 1, 1, 1, window ? '#7dd3fc' : (y === 1 ? '#94a3b8' : '#cbd5e1'));
+                }
+              }
+            }
+          }
+          // Boss desk + keyboard + giant screen
+          put(0, 1.0, DESK_Z, 7, 0.25, 1.7, '#7c2d12');
+          put(-3.2, 0.55, DESK_Z, 0.3, 0.9, 1.5, '#431407');
+          put(3.2, 0.55, DESK_Z, 0.3, 0.9, 1.5, '#431407');
+          put(0, 0.7, DESK_Z + 0.82, 6.6, 0.6, 0.06, '#431407');
+          put(-0.6, 1.17, DESK_Z - 0.2, 1.6, 0.08, 0.5, '#1f2937');
+          put(2.2, 1.35, DESK_Z - 0.3, 0.5, 0.45, 0.5, '#fef3c7');
+          put(0, 4.1, -14.45, 12.4, 6.4, 0.3, '#0b1220');
+          put(0, 4.1, -14.3, 11.6, 5.6, 0.12, '#064e3b');
+          const bars = [1.0, 1.6, 2.3, 3.1, 4.0];
+          bars.forEach((h, i) => put(-4.4 + i * 1.4, 1.65 + h * 0.5, -14.2, 0.9, h, 0.1, '#22c55e'));
+          put(3.6, 4.9, -14.2, 1.6, 0.4, 0.1, '#ef4444');
+          put(3.6, 4.2, -14.2, 1.6, 0.4, 0.1, '#ef4444');
+          // Filing cabinets, water cooler, potted plant
+          for (let z = -6; z <= 6; z += 3) {
+            put(-14, 1.5, z, 1.0, 2.0, 1.4, '#6b7280');
+            put(14, 1.5, z, 1.0, 2.0, 1.4, '#6b7280');
+            put(-13.48, 1.9, z, 0.05, 0.1, 0.5, '#d1d5db');
+            put(13.48, 1.9, z, 0.05, 0.1, 0.5, '#d1d5db');
+          }
+          put(13.2, 1.2, -12.5, 0.8, 1.4, 0.8, '#e5e7eb');
+          put(13.2, 2.25, -12.5, 0.6, 0.7, 0.6, '#38bdf8');
+          put(-13.2, 0.9, 13.0, 0.9, 0.8, 0.9, '#9a3412');
+          put(-13.2, 1.8, 13.0, 0.25, 1.0, 0.25, '#78350f');
+          put(-13.2, 2.6, 13.0, 1.3, 0.9, 1.3, '#22c55e');
+          // Dumpster
+          put(DUMPSTER.x, 1.25, DUMPSTER.z + 0.6, 3.4, 1.5, 1.9, '#15803d');
+          put(DUMPSTER.x, 2.05, DUMPSTER.z + 0.6, 3.6, 0.15, 2.0, '#166534');
+          put(DUMPSTER.x, 1.4, DUMPSTER.z - 0.38, 2.2, 0.35, 0.06, '#fde047');
+          for (let x = -1; x <= 1; x++) heightMap.delete(`${x},${Math.round(DUMPSTER.z + 1)}`);
+
+          terrainVoxelCount = worldVoxelCount;
+          worldBufferDirty = true;
+
+          const pRgb = hexToRgb(OFFICE_DIM.particleColor);
+          for (let i = 0; i < AMBIENT_PARTICLE_COUNT; i++) {
+            const o = i * 7;
+            particleData[o] = (Math.random() - 0.5) * 28;
+            particleData[o + 1] = 0.5 + Math.random() * 6;
+            particleData[o + 2] = (Math.random() - 0.5) * 28;
+            particleData[o + 3] = pRgb[0];
+            particleData[o + 4] = pRgb[1];
+            particleData[o + 5] = pRgb[2];
+            particleData[o + 6] = OFFICE_DIM.particleSize;
+            particleSeeds[i] = Math.random() * Math.PI * 2;
+          }
+
+          document.documentElement.style.setProperty('--accent', OFFICE_DIM.accentColor);
+          if (dom.dimDot) { dom.dimDot.style.background = OFFICE_DIM.accentColor; dom.dimDot.style.boxShadow = `0 0 10px ${OFFICE_DIM.accentColor}`; }
+          if (dom.dimName) dom.dimName.textContent = OFFICE_DIM.name;
+          if (dom.dimPhysics) dom.dimPhysics.textContent = OFFICE_DIM.physicsLabel;
+          if (dom.hazardVignette) dom.hazardVignette.style.opacity = '0';
+        }
+
+        function placeRivalGarbageBots(spots, yaw) {
+          rivalBots.forEach((bot, i) => {
+            bot.pos[0] = spots[i][0];
+            bot.pos[1] = 0.5;
+            bot.pos[2] = spots[i][1];
+            bot.yaw = yaw;
+            bot.gbBag = 0;
+            bot.gbTarget = null;
+            bot.gbPause = 0;
+            bot.stunTimer = 0;
+            bot.swingTimer = 0;
+            bot.dimScore = 0;
+          });
+        }
+
+        function startGarbageIntro() {
+          arena = 'office';
+          buildOffice();
+          garbageMode.pieces.length = 0;
+          garbageMode.flying.length = 0;
+          for (let i = 0; i < 14; i++) spawnGarbagePiece(randomOfficeSpot());
+          placeRivalGarbageBots([[-3.4, -5.4], [3.4, -5.4], [0, -3.6]], 0);
+          startRoundCutscene({
+            kind: 'gb_intro',
+            stage: { P: [0, 0.5, -7.4], B: BOSS_SPOT.slice() },
+            playerIsGarbage: true,
+            bossPresent: true,
+            badge: '🗑️ SANITATION DEPT.'
+          });
+        }
+
+        function randomOfficeSpot() {
+          return [(Math.random() - 0.5) * 2 * (OFFICE_HALF - 1.2), -7.8 + Math.random() * 17.5];
+        }
+
+        function spawnGarbagePiece(spot) {
+          garbageMode.pieces.push({
+            x: spot[0], z: spot[1],
+            type: Math.floor(Math.random() * GARBAGE_COLORS.length),
+            yaw: Math.random() * Math.PI * 2
+          });
+        }
+
+        function startGarbageRound() {
+          arena = 'office';
+          const g = garbageMode;
+          g.timeLeft = GB_TIME;
+          g.countdown = 3.65;
+          g.lastCount = 4;
+          g.throwT = 1.2;
+          g.throwAnim = 0;
+          g.stunCd = 0;
+          g.bag = 0;
+          g.dumped = 0;
+          g.vel[0] = 0; g.vel[1] = 0;
+          g.fullWarned = false;
+          player.pos[0] = 0; player.pos[1] = 0.5; player.pos[2] = 4.5;
+          player.yaw = 0;
+          player.pitch = -0.3;
+          g.facing = 0;
+          placeRivalGarbageBots([[-6, 4.5], [6, 4.5], [0, 7.5]], 0);
+          for (let i = g.pieces.length; i < 18; i++) spawnGarbagePiece(randomOfficeSpot());
+
+          gameStateMode = 'garbage';
+          setGameplayHudVisible(true);
+          setLeaderboardHeader('GARBAGE BOTS', 'DUMPED / BAG');
+          if (dom.fizzyPill) dom.fizzyPill.classList.remove('active');
+          if (dom.shiftLockIcon) dom.shiftLockIcon.textContent = '🗑️';
+          if (dom.countdownOverlay) dom.countdownOverlay.classList.remove('hidden');
+          if (dom.countdownText) { dom.countdownText.classList.remove('chop-go'); dom.countdownText.textContent = '3'; }
+          renderGarbageBoard();
+          updateGarbageHud();
+        }
+
+        function renderGarbageBoard() {
+          if (!dom.lbList) return;
+          const rows = [
+            { name: 'YOU', color: '#38bdf8', dumped: garbageMode.dumped, bag: garbageMode.bag, isPlayer: true, stunned: false },
+            ...rivalBots.map((b) => ({ name: b.name, color: b.bodyColor, dumped: b.dimScore, bag: b.gbBag || 0, isPlayer: false, stunned: b.stunTimer > 0 }))
+          ].sort((a, b) => b.dumped - a.dumped);
+          dom.lbList.innerHTML = rows.map((e) => `
+            <div class="lb-row ${e.isPlayer ? 'is-player' : ''} ${e.stunned ? 'is-stunned' : ''}">
+              <div class="lb-left">
+                <span class="lb-dot" style="background:${e.color};"></span>
+                <span class="lb-name">${e.stunned ? '⚡' : ''}${e.name}</span>
+              </div>
+              <div class="lb-scores">${e.dumped} <span>/ ${e.bag}</span></div>
+            </div>`).join('');
+        }
+
+        function updateGarbageHud() {
+          const g = garbageMode;
+          const secs = Math.max(0, Math.ceil(g.timeLeft));
+          if (dom.shiftLockText) dom.shiftLockText.textContent = `CLEAN UP 00:${String(secs).padStart(2, '0')}`;
+          if (dom.treeCountBadge) dom.treeCountBadge.textContent = `🗑️ BAG ${g.bag}/${GB_BAG_MAX}`;
+          if (dom.stunLabel) dom.stunLabel.textContent = g.stunCd > 0 ? `${Math.ceil(g.stunCd)}S` : 'STUN';
+          if (dom.btnStun) dom.btnStun.classList.toggle('cooldown', g.stunCd > 0);
+        }
+
+        function garbageStun() {
+          const g = garbageMode;
+          if (gameStateMode !== 'garbage' || g.countdown > 0) return;
+          if (g.stunCd > 0) {
+            showToast(`STUN RECHARGING (${Math.ceil(g.stunCd)}s)`);
+            return;
+          }
+          g.stunCd = GB_STUN_CD;
+          SoundFX.playStun();
+          flashScreen(180);
+          seismicSlams.push({ x: player.pos[0], y: 0.75, z: player.pos[2], maxRadius: 8.5, life: 0.45, maxLife: 0.45 });
+          let hit = 0, spilled = 0;
+          rivalBots.forEach((bot) => {
+            if (Math.hypot(bot.pos[0] - player.pos[0], bot.pos[2] - player.pos[2]) > 9.5) return;
+            hit++;
+            bot.stunTimer = GB_STUN_TIME;
+            bot.gbTarget = null;
+            for (let k = 0; k < (bot.gbBag || 0); k++) {
+              const ang = Math.random() * Math.PI * 2;
+              const r = 0.8 + Math.random() * 1.6;
+              const x = Math.max(-OFFICE_HALF + 0.5, Math.min(OFFICE_HALF - 0.5, bot.pos[0] + Math.cos(ang) * r));
+              const z = Math.max(-8.5, Math.min(OFFICE_HALF - 0.5, bot.pos[2] + Math.sin(ang) * r));
+              spawnGarbagePiece([x, z]);
+              spilled++;
+            }
+            bot.gbBag = 0;
+          });
+          showToast(hit ? `⚡ ZAPPED ${hit} BOT${hit > 1 ? 'S' : ''}!${spilled ? ` ${spilled} PIECES SPILLED!` : ''}` : '⚡ STUN FIRED (NO BOTS IN RANGE)');
+          renderGarbageBoard();
+          updateGarbageHud();
+        }
+
+        function nearestPiece(x, z, claimed) {
+          let best = null, bestD = Infinity;
+          for (const p of garbageMode.pieces) {
+            if (claimed && claimed.has(p)) continue;
+            const d = Math.hypot(p.x - x, p.z - z);
+            if (d < bestD) { bestD = d; best = p; }
+          }
+          return best;
+        }
+
+        function updateGarbageMode(dt) {
+          const g = garbageMode;
+          if (gameStateMode === 'garbage_end') {
+            g.endT -= dt;
+            if (g.endT <= 0) finishGarbageRound();
+            return;
+          }
+          if (gameStateMode !== 'garbage') return;
+
+          if (g.countdown > 0) {
+            g.countdown -= dt;
+            const num = Math.ceil(g.countdown - 0.65);
+            if (g.countdown > 0.65 && num !== g.lastCount && num >= 1 && num <= 3) {
+              g.lastCount = num;
+              SoundFX.playCountdown(false);
+              if (dom.countdownText) dom.countdownText.textContent = String(num);
+            } else if (g.countdown <= 0.65 && g.lastCount !== 0) {
+              g.lastCount = 0;
+              SoundFX.playCountdown(true);
+              if (dom.countdownText) { dom.countdownText.classList.add('chop-go'); dom.countdownText.textContent = 'VACUUM!'; }
+            }
+            if (g.countdown <= 0) {
+              if (dom.countdownOverlay) dom.countdownOverlay.classList.add('hidden');
+              showToast('🗑️ VACUUM GARBAGE • EMPTY YOUR BAG AT THE DUMPSTER');
+            }
+            return;
+          }
+
+          g.timeLeft -= dt;
+          if (g.stunCd > 0) g.stunCd = Math.max(0, g.stunCd - dt);
+          if (g.throwAnim > 0) g.throwAnim = Math.max(0, g.throwAnim - dt);
+          if (g.timeLeft <= 0) {
+            g.timeLeft = 0;
+            updateGarbageHud();
+            gameStateMode = 'garbage_end';
+            g.endT = TIMES_UP_HOLD;
+            resetJoystick();
+            if (dom.timesUpOverlay) {
+              dom.timesUpOverlay.classList.remove('hidden', 'stamp');
+              void dom.timesUpOverlay.offsetWidth;
+              dom.timesUpOverlay.classList.add('stamp');
+            }
+            SoundFX.playTimesUp();
+            return;
+          }
+
+          // --- Player movement (camera-relative, like the lumberbot) ---
+          let ix = input.moveX, iz = input.moveZ;
+          if (input.keys['KeyW'] || input.keys['ArrowUp']) iz -= 1;
+          if (input.keys['KeyS'] || input.keys['ArrowDown']) iz += 1;
+          if (input.keys['KeyA'] || input.keys['ArrowLeft']) ix -= 1;
+          if (input.keys['KeyD'] || input.keys['ArrowRight']) ix += 1;
+          const len = Math.hypot(ix, iz);
+          if (len > 1) { ix /= len; iz /= len; }
+          const fX = -Math.sin(player.yaw), fZ = -Math.cos(player.yaw);
+          const rX = Math.cos(player.yaw), rZ = -Math.sin(player.yaw);
+          const wishX = (rX * ix + fX * -iz) * GB_PLAYER_SPEED;
+          const wishZ = (rZ * ix + fZ * -iz) * GB_PLAYER_SPEED;
+          const k = Math.min(1, 9 * dt);
+          g.vel[0] += (wishX - g.vel[0]) * k;
+          g.vel[1] += (wishZ - g.vel[1]) * k;
+          player.pos[0] = Math.max(-OFFICE_HALF, Math.min(OFFICE_HALF, player.pos[0] + g.vel[0] * dt));
+          player.pos[2] = Math.max(DESK_Z + 1.3, Math.min(OFFICE_HALF, player.pos[2] + g.vel[1] * dt));
+          if (Math.abs(player.pos[0] - DUMPSTER.x) < 2.1 && player.pos[2] > DUMPSTER.z - 0.6) player.pos[2] = DUMPSTER.z - 0.6;
+          player.pos[1] = 0.5;
+          if (Math.hypot(g.vel[0], g.vel[1]) > 0.6) g.facing = Math.atan2(-g.vel[0], -g.vel[1]);
+
+          // --- Vacuum + dump ---
+          let boardDirty = false;
+          for (let i = g.pieces.length - 1; i >= 0 && g.bag < GB_BAG_MAX; i--) {
+            const p = g.pieces[i];
+            if (Math.hypot(p.x - player.pos[0], p.z - player.pos[2]) < 1.25) {
+              g.pieces.splice(i, 1);
+              g.bag++;
+              SoundFX.playVacuum();
+              boardDirty = true;
+            }
+          }
+          if (g.bag >= GB_BAG_MAX && !g.fullWarned) {
+            g.fullWarned = true;
+            showToast('🗑️ BAG FULL! EMPTY IT AT THE DUMPSTER');
+          }
+          if (g.bag > 0 && Math.hypot(player.pos[0] - DUMPSTER.x, player.pos[2] - DUMPSTER.z) < DUMPSTER.r) {
+            g.dumped += g.bag;
+            showToast(`🗑️ +${g.bag} DUMPED!`);
+            g.bag = 0;
+            g.fullWarned = false;
+            SoundFX.playDump();
+            boardDirty = true;
+          }
+
+          // --- Rival garbage bots (no STUN for them!) ---
+          const claimed = new Set();
+          for (const bot of rivalBots) {
+            if (bot.stunTimer > 0) {
+              bot.stunTimer = Math.max(0, bot.stunTimer - dt);
+              if (bot.stunTimer === 0) boardDirty = true;
+              continue;
+            }
+            if (bot.gbPause > 0) { bot.gbPause -= dt; continue; }
+            let tx, tz;
+            const goDump = bot.gbBag >= GB_BAG_MAX || (bot.gbBag > 0 && g.pieces.length === 0) || (bot.gbBag > 0 && g.timeLeft < 6);
+            if (goDump) {
+              tx = DUMPSTER.x + (Math.random() - 0.5) * 0.2; tz = DUMPSTER.z - 1.2;
+              bot.gbTarget = null;
+            } else {
+              if (!bot.gbTarget || !g.pieces.includes(bot.gbTarget) || claimed.has(bot.gbTarget)) {
+                bot.gbTarget = nearestPiece(bot.pos[0], bot.pos[2], claimed);
+              }
+              if (bot.gbTarget) { claimed.add(bot.gbTarget); tx = bot.gbTarget.x; tz = bot.gbTarget.z; }
+              else { tx = Math.cos(bot.wanderAngle) * 6; tz = Math.sin(bot.wanderAngle) * 6; bot.wanderAngle += dt; }
+            }
+            const dx = tx - bot.pos[0], dz = tz - bot.pos[2];
+            const d = Math.hypot(dx, dz);
+            if (d > 0.05) {
+              const step = Math.min(d, GB_RIVAL_SPEED * dt);
+              bot.pos[0] += (dx / d) * step;
+              bot.pos[2] += (dz / d) * step;
+              bot.yaw = Math.atan2(-dx, -dz);
+            }
+            bot.pos[1] = 0.5;
+            if (bot.gbTarget && bot.gbBag < GB_BAG_MAX && Math.hypot(bot.gbTarget.x - bot.pos[0], bot.gbTarget.z - bot.pos[2]) < 1.0) {
+              const idx = g.pieces.indexOf(bot.gbTarget);
+              if (idx >= 0) g.pieces.splice(idx, 1);
+              bot.gbBag++;
+              bot.gbTarget = null;
+              boardDirty = true;
+            }
+            if (bot.gbBag > 0 && Math.hypot(bot.pos[0] - DUMPSTER.x, bot.pos[2] - DUMPSTER.z) < DUMPSTER.r) {
+              bot.dimScore += bot.gbBag;
+              bot.gbBag = 0;
+              bot.gbPause = 0.7;
+              boardDirty = true;
+            }
+          }
+
+          // --- The boss keeps flinging garbage onto the floor ---
+          g.throwT -= dt;
+          if (g.throwT <= 0) {
+            g.throwT = (g.timeLeft < 20 ? 0.45 : 0.6) + Math.random() * 0.35;
+            if (g.pieces.length + g.flying.length < 46) {
+              const spot = randomOfficeSpot();
+              g.flying.push({
+                sx: BOSS_SPOT[0] + 1.1, sy: 3.4, sz: BOSS_SPOT[2] + 0.6,
+                x: 0, y: 0, z: 0, tx: spot[0], tz: spot[1], t: 0, dur: 0.9 + Math.random() * 0.5,
+                type: Math.floor(Math.random() * GARBAGE_COLORS.length), yaw: 0
+              });
+              g.throwAnim = 0.35;
+            }
+          }
+          for (let i = g.flying.length - 1; i >= 0; i--) {
+            const f = g.flying[i];
+            f.t += dt / f.dur;
+            const t = Math.min(1, f.t);
+            f.x = f.sx + (f.tx - f.sx) * t;
+            f.z = f.sz + (f.tz - f.sz) * t;
+            f.y = f.sy + (0.6 - f.sy) * t + Math.sin(t * Math.PI) * 4.2;
+            f.yaw += dt * 9;
+            if (f.t >= 1) {
+              g.flying.splice(i, 1);
+              g.pieces.push({ x: f.tx, z: f.tz, type: f.type, yaw: f.yaw });
+            }
+          }
+
+          g.boardT -= dt;
+          if (boardDirty || g.boardT <= 0) {
+            g.boardT = 0.3;
+            renderGarbageBoard();
+          }
+          updateGarbageHud();
+        }
+
+        function finishGarbageRound() {
+          const g = garbageMode;
+          if (dom.timesUpOverlay) dom.timesUpOverlay.classList.add('hidden');
+          const standings = [
+            { id: 'player', name: 'YOU', score: g.dumped, color: '#38bdf8' },
+            ...rivalBots.map((b) => ({ id: b.id, name: b.name, score: b.dimScore, color: b.bodyColor }))
+          ].sort((a, b) => b.score - a.score);
+          const best = Math.max(...rivalBots.map((b) => b.dimScore));
+          const won = g.dumped >= best && g.dumped > 0;
+          startRoundCutscene({
+            kind: won ? 'gb_win' : 'gb_lose',
+            stage: { P: [0, 0.5, -7.4], B: BOSS_SPOT.slice() },
+            playerIsGarbage: true,
+            bossPresent: true,
+            badge: won ? '🏆 MOST GARBAGE DUMPED' : '🗑️ OUT-CLEANED',
+            standings,
+            scoreIcon: '🗑️',
+            statsLine: `GARBAGE DUMPED: YOU ${g.dumped} • BEST RIVAL ${best}`
+          });
+        }
+
+        function drawGarbagePiece(w, x, y, z, type, yaw) {
+          const c = GARBAGE_COLORS[type];
+          switch (type) {
+            case 0:
+              w.put(x, y + 0.18, z, 0.24, 0.36, 0.24, c, yaw);
+              w.put(x, y + 0.38, z, 0.25, 0.05, 0.25, [0.8, 0.8, 0.82], yaw);
+              break;
+            case 1:
+              w.put(x, y + 0.15, z, 0.3, 0.3, 0.3, c, yaw);
+              break;
+            case 2:
+              w.put(x, y + 0.05, z, 0.46, 0.08, 0.15, c, yaw);
+              w.put(x, y + 0.05, z, 0.46, 0.08, 0.15, c, yaw + 1.1);
+              break;
+            case 3:
+              w.put(x, y + 0.06, z, 0.6, 0.1, 0.6, c, yaw);
+              w.put(x, y + 0.12, z, 0.3, 0.03, 0.3, [0.9, 0.3, 0.2], yaw);
+              break;
+            case 4:
+              w.put(x, y + 0.2, z, 0.18, 0.4, 0.18, c, yaw);
+              w.put(x, y + 0.47, z, 0.09, 0.14, 0.09, c, yaw);
+              break;
+            default:
+              w.put(x, y + 0.22, z, 0.5, 0.44, 0.5, c, yaw);
+              w.put(x, y + 0.5, z, 0.14, 0.12, 0.14, [0.95, 0.8, 0.2], yaw);
+              break;
+          }
+        }
+
+        function drawOfficeActors(n, now) {
+          const w = makeWriter(n);
+          const g = garbageMode;
+          for (const p of g.pieces) drawGarbagePiece(w, p.x, 0.5, p.z, p.type, p.yaw);
+          for (const f of g.flying) drawGarbagePiece(w, f.x, f.y - 0.2, f.z, f.type, f.yaw);
+
+          if (!cutsceneOwnsCamera()) {
+            const typing = Math.abs(Math.sin(now * 0.02)) * 0.12;
+            drawBossModel(w, BOSS_SPOT, Math.PI, 1, {
+              mood: 'angry',
+              armRaise: g.throwAnim > 0 ? 1 : 0.12 + typing,
+              talking: g.throwAnim > 0,
+              holding: g.throwAnim > 0.2 ? GARBAGE_COLORS[5] : null
+            }, now);
+            if (gameStateMode === 'garbage' || gameStateMode === 'garbage_end') {
+              drawGarbageBotModel(w, player.pos[0], 0.5, player.pos[2], g.facing, [0.2, 0.22, 0.26], hexToRgb('#38bdf8'), now,
+                { can: false, bag: g.bag, bagMax: GB_BAG_MAX });
+              if (g.bag >= GB_BAG_MAX) {
+                const bounce = Math.abs(Math.sin(now * 0.006)) * 0.5;
+                w.put(DUMPSTER.x, 3.2 + bounce, DUMPSTER.z, 0.5, 0.5, 0.5, [0.99, 0.88, 0.22], now * 0.003);
+                w.put(DUMPSTER.x, 2.75 + bounce, DUMPSTER.z, 0.25, 0.4, 0.25, [0.99, 0.88, 0.22], now * 0.003);
+              }
+            }
+          }
+          for (const bot of rivalBots) {
+            drawGarbageBotModel(w, bot.pos[0], 0.5, bot.pos[2], bot.yaw, hexToRgb(bot.bodyColor), hexToRgb(bot.visorColor), now,
+              { bag: bot.gbBag || 0, bagMax: GB_BAG_MAX, stunned: bot.stunTimer > 0 });
+          }
+          return w.n;
+        }
+
+        // ---------- C) Boss battle ----------
+        const BOSS_MAX_HP = 20;
+        const BOSS_SCALE = 1.35;
+        const bossFight = {
+          pos: [0, 0, 0], yaw: 0, hp: BOSS_MAX_HP, hearts: 3, invuln: 0, zapCd: 0, hurt: 0,
+          attackT: 2, minionT: 5, throwAnim: 0, orbit: 0, t: 0,
+          bolts: [], bags: [], minions: [], ending: false
+        };
+
+        function startBossFight() {
+          arena = 'bossfight';
+          const bf = bossFight;
+          const B = cutscene.B;
+          bf.pos = [B[0], B[1] + 1.2, B[2]];
+          bf.hp = BOSS_MAX_HP;
+          bf.hearts = 3;
+          bf.invuln = 0;
+          bf.zapCd = 0;
+          bf.hurt = 0;
+          bf.attackT = 2.2;
+          bf.minionT = 5;
+          bf.throwAnim = 0;
+          bf.orbit = Math.atan2(B[2], B[0]);
+          bf.t = 0;
+          bf.ending = false;
+          bf.bolts.length = 0;
+          bf.bags.length = 0;
+          bf.minions.length = 0;
+          player.vel[0] = 0; player.vel[1] = 0; player.vel[2] = 0;
+          player.yaw = Math.atan2(-(bf.pos[0] - player.pos[0]), -(bf.pos[2] - player.pos[2]));
+          player.pitch = -0.12;
+
+          gameStateMode = 'boss_fight';
+          setGameplayHudVisible(true);
+          if (dom.topHud) dom.topHud.classList.add('hidden');
+          if (dom.bossHud) dom.bossHud.classList.remove('hidden');
+          if (dom.stunLabel) dom.stunLabel.textContent = 'ZAP';
+          updateBossHud();
+          SoundFX.playBossWarpIn();
+          showToast('⚡ STUN = ZAP BOLT • CHOP = AXE (GET CLOSE) • THRUST TO DODGE');
+        }
+
+        function updateBossHud() {
+          const bf = bossFight;
+          const hits = BOSS_MAX_HP - bf.hp;
+          if (dom.bhHits) dom.bhHits.textContent = `${hits} / ${BOSS_MAX_HP} HITS`;
+          if (dom.bhFill) dom.bhFill.style.width = `${(bf.hp / BOSS_MAX_HP) * 100}%`;
+          if (dom.bhHearts) dom.bhHearts.textContent = '❤️'.repeat(Math.max(0, bf.hearts)) + '🖤'.repeat(Math.max(0, 3 - bf.hearts));
+          if (dom.stunLabel) dom.stunLabel.textContent = bf.zapCd > 0 ? '…' : 'ZAP';
+          if (dom.btnStun) dom.btnStun.classList.toggle('cooldown', bf.zapCd > 0);
+        }
+
+        function bossCenter() {
+          return [bossFight.pos[0], bossFight.pos[1] + 2.0 * BOSS_SCALE, bossFight.pos[2]];
+        }
+
+        function bossFightZap() {
+          const bf = bossFight;
+          if (gameStateMode !== 'boss_fight' || bf.zapCd > 0) return;
+          bf.zapCd = 0.85;
+          SoundFX.playStun();
+          const from = [player.pos[0], player.pos[1] + 1.2, player.pos[2]];
+          const c = bossCenter();
+          const d = Math.hypot(c[0] - from[0], c[1] - from[1], c[2] - from[2]) || 1;
+          bf.bolts.push({
+            x: from[0], y: from[1], z: from[2],
+            vx: (c[0] - from[0]) / d * 22, vy: (c[1] - from[1]) / d * 22, vz: (c[2] - from[2]) / d * 22,
+            life: 1.6
+          });
+        }
+
+        function bossFightMelee() {
+          const bf = bossFight;
+          if (gameStateMode !== 'boss_fight' || player.chopRecovery > 0) return;
+          const axe = AXES[playerAxeIndex];
+          player.swingDuration = axe.chopCooldown;
+          player.swingTimer = axe.chopCooldown;
+          player.chopRecovery = axe.chopCooldown * 0.65;
+          SoundFX.playChop();
+          const reach = axe.reachBlocks + ABILITIES[playerAbilityIndex].reachAdd;
+          for (let i = bf.minions.length - 1; i >= 0; i--) {
+            const m = bf.minions[i];
+            if (Math.hypot(m.x - player.pos[0], m.z - player.pos[2]) < reach + 0.4 && Math.abs(m.y - player.pos[1]) < 2) {
+              popMinion(i);
+            }
+          }
+          const horiz = Math.hypot(bf.pos[0] - player.pos[0], bf.pos[2] - player.pos[2]);
+          if (horiz < reach + 1.4 * BOSS_SCALE && player.pos[1] > bf.pos[1] - 2.5 && player.pos[1] < bf.pos[1] + 5) {
+            bossTakesHit();
+          }
+        }
+
+        function popMinion(i) {
+          const m = bossFight.minions[i];
+          for (let k = 0; k < 10; k++) {
+            burstCubes.push({
+              x: m.x, y: m.y + 0.4, z: m.z,
+              vx: (Math.random() - 0.5) * 6, vy: 2 + Math.random() * 4, vz: (Math.random() - 0.5) * 6,
+              rgb: k % 2 ? [0.4, 0.9, 1] : [0.2, 0.22, 0.26], life: 0.5
+            });
+          }
+          bossFight.minions.splice(i, 1);
+        }
+
+        const BOSS_HIT_TAUNTS = ['ARGH! My quarterly profits!', 'You call that a zap?!', 'Security! SECURITY!', 'I will turn you into a toaster!', 'My beautiful necktie!'];
+        function bossTakesHit() {
+          const bf = bossFight;
+          if (bf.hp <= 0) return;
+          bf.hp--;
+          bf.hurt = 0.3;
+          SoundFX.playSlam();
+          const c = bossCenter();
+          for (let k = 0; k < 12; k++) {
+            burstCubes.push({
+              x: c[0], y: c[1], z: c[2],
+              vx: (Math.random() - 0.5) * 8, vy: 1 + Math.random() * 5, vz: (Math.random() - 0.5) * 8,
+              rgb: k % 2 ? [0.99, 0.92, 0.3] : [0.78, 0.12, 0.15], life: 0.6
+            });
+          }
+          if (bf.hp > 0 && bf.hp % 5 === 0) showToast(`🤖 "${BOSS_HIT_TAUNTS[(BOSS_MAX_HP - bf.hp) / 5 % BOSS_HIT_TAUNTS.length]}"`);
+          updateBossHud();
+          if (bf.hp <= 0) bossFightOver(true);
+        }
+
+        function hurtPlayer() {
+          const bf = bossFight;
+          if (bf.invuln > 0 || bf.ending) return;
+          bf.hearts--;
+          bf.invuln = 1.6;
+          player.vel[1] = Math.max(player.vel[1], 6);
+          SoundFX.playBossShock(0.45);
+          if (dom.hazardVignette) {
+            dom.hazardVignette.style.opacity = '0.9';
+            setTimeout(() => { if (dom.hazardVignette) dom.hazardVignette.style.opacity = '0'; }, 350);
+          }
+          updateBossHud();
+          if (bf.hearts <= 0) bossFightOver(false);
+        }
+
+        function bossFightOver(won) {
+          const bf = bossFight;
+          if (bf.ending) return;
+          bf.ending = true;
+          bf.bolts.length = 0;
+          bf.bags.length = 0;
+          bf.minions.length = 0;
+          setThrustActive(false);
+          input.downHeld = false;
+          resetJoystick();
+          arena = 'island';
+          snapPlayerToSafeGround();
+          startRoundCutscene({
+            kind: won ? 'ending' : 'fight_lost',
+            badge: won ? '👑 BOSS DEFEATED' : '💀 DEFEATED',
+            isLast: !won
+          });
+          cutscene.bossScale = 1;
+        }
+
+        function updateBossFight(dt) {
+          const bf = bossFight;
+          if (gameStateMode !== 'boss_fight' || bf.ending) return;
+          updatePhysics(dt);
+          bf.t += dt;
+          bf.invuln = Math.max(0, bf.invuln - dt);
+          bf.zapCd = Math.max(0, bf.zapCd - dt);
+          bf.hurt = Math.max(0, bf.hurt - dt);
+          bf.throwAnim = Math.max(0, bf.throwAnim - dt);
+          const rage = 1 - bf.hp / BOSS_MAX_HP;
+
+          // Boss hovers around the island, always facing you
+          bf.orbit += dt * (0.32 + rage * 0.3);
+          const tx = Math.cos(bf.orbit) * 6.5, tz = Math.sin(bf.orbit) * 6.5;
+          bf.pos[0] += (tx - bf.pos[0]) * Math.min(1, 1.2 * dt);
+          bf.pos[2] += (tz - bf.pos[2]) * Math.min(1, 1.2 * dt);
+          const ground = surfaceOr(bf.pos[0], bf.pos[2], 2);
+          bf.pos[1] += (ground + 1.4 + Math.sin(bf.t * 1.7) * 0.5 - bf.pos[1]) * Math.min(1, 3 * dt);
+          bf.yaw = Math.atan2(-(player.pos[0] - bf.pos[0]), -(player.pos[2] - bf.pos[2]));
+          // Soft camera assist: keep the boss in view
+          const wantYaw = Math.atan2(-(bf.pos[0] - player.pos[0]), -(bf.pos[2] - player.pos[2]));
+          let dy = wantYaw - player.yaw;
+          dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+          player.yaw += dy * Math.min(1, 1.8 * dt);
+          player.pitch += (-0.12 - player.pitch) * Math.min(1, 1.2 * dt);
+
+          // Garbage bag lob (with a target marker so it can be dodged)
+          bf.attackT -= dt;
+          if (bf.attackT <= 0) {
+            bf.attackT = 2.0 - rage * 1.05;
+            const lead = 0.7;
+            const lx = Math.max(-WORLD_RADIUS + 1, Math.min(WORLD_RADIUS - 1, player.pos[0] + player.vel[0] * lead));
+            const lz = Math.max(-WORLD_RADIUS + 1, Math.min(WORLD_RADIUS - 1, player.pos[2] + player.vel[2] * lead));
+            const c = bossCenter();
+            bf.bags.push({ sx: c[0], sy: c[1] + 1.2, sz: c[2], tx: lx, ty: surfaceOr(lx, lz, player.pos[1]), tz: lz, t: 0, dur: 1.15, x: c[0], y: c[1], z: c[2] });
+            bf.throwAnim = 0.4;
+          }
+          for (let i = bf.bags.length - 1; i >= 0; i--) {
+            const b = bf.bags[i];
+            b.t += dt / b.dur;
+            const t = Math.min(1, b.t);
+            b.x = b.sx + (b.tx - b.sx) * t;
+            b.z = b.sz + (b.tz - b.sz) * t;
+            b.y = b.sy + (b.ty - b.sy) * t + Math.sin(t * Math.PI) * 4.5;
+            if (b.t >= 1) {
+              for (let k = 0; k < 12; k++) {
+                burstCubes.push({
+                  x: b.tx, y: b.ty + 0.3, z: b.tz,
+                  vx: (Math.random() - 0.5) * 7, vy: 2 + Math.random() * 4, vz: (Math.random() - 0.5) * 7,
+                  rgb: GARBAGE_COLORS[k % GARBAGE_COLORS.length], life: 0.6
+                });
+              }
+              if (Math.hypot(player.pos[0] - b.tx, player.pos[2] - b.tz) < 1.8 && Math.abs(player.pos[1] - b.ty) < 2.0) hurtPlayer();
+              bf.bags.splice(i, 1);
+            }
+          }
+
+          // Shock bots roll out after you
+          bf.minionT -= dt;
+          if (bf.minionT <= 0) {
+            bf.minionT = 6.5 - rage * 3;
+            if (bf.minions.length < 4) {
+              bf.minions.push({ x: bf.pos[0], z: bf.pos[2], y: surfaceOr(bf.pos[0], bf.pos[2], 2), yaw: 0 });
+              SoundFX.playRoombaBeep();
+            }
+          }
+          for (let i = bf.minions.length - 1; i >= 0; i--) {
+            const m = bf.minions[i];
+            const dx = player.pos[0] - m.x, dz = player.pos[2] - m.z;
+            const d = Math.hypot(dx, dz) || 1;
+            const sp = 3.4 + rage * 1.4;
+            m.x += (dx / d) * sp * dt;
+            m.z += (dz / d) * sp * dt;
+            m.y = surfaceOr(m.x, m.z, m.y);
+            m.yaw = Math.atan2(-dx, -dz);
+            if (d < 0.95 && player.pos[1] < m.y + 1.3) {
+              hurtPlayer();
+              popMinion(i);
+            }
+          }
+
+          // Zap bolts (gently home in on the boss)
+          for (let i = bf.bolts.length - 1; i >= 0; i--) {
+            const b = bf.bolts[i];
+            const c = bossCenter();
+            const dx = c[0] - b.x, dy = c[1] - b.y, dz = c[2] - b.z;
+            const d = Math.hypot(dx, dy, dz) || 1;
+            const k = Math.min(1, 4 * dt);
+            b.vx += (dx / d * 22 - b.vx) * k;
+            b.vy += (dy / d * 22 - b.vy) * k;
+            b.vz += (dz / d * 22 - b.vz) * k;
+            b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+            b.life -= dt;
+            let hit = false;
+            for (let j = bf.minions.length - 1; j >= 0; j--) {
+              const m = bf.minions[j];
+              if (Math.hypot(m.x - b.x, m.y + 0.4 - b.y, m.z - b.z) < 0.9) { popMinion(j); hit = true; break; }
+            }
+            if (!hit && d < 1.9 * BOSS_SCALE * 0.8) { bossTakesHit(); hit = true; }
+            if (hit || b.life <= 0) bf.bolts.splice(i, 1);
+            if (bf.ending) return;
+          }
+          updateBossHud();
+        }
+
+        function drawBossFightActors(n, now) {
+          const w = makeWriter(n);
+          const bf = bossFight;
+          const dim = DIMENSIONS[currentDimIndex];
+          // player (flickers while invulnerable)
+          if (!(bf.invuln > 0 && Math.floor(now / 80) % 2 === 0)) {
+            const axe = AXES[playerAxeIndex];
+            w.n = drawLumberbotVoxelModel(w.n, player, [0.88, 0.91, 0.95], hexToRgb(dim.accentColor), hexToRgb(axe.color), player.isThrusting, now, cameraModeIndex === 2);
+            w.n = drawAxeSwingEffect(w.n, player, axe, axe.reachBlocks + ABILITIES[playerAbilityIndex].reachAdd, player.isThrusting ? Math.sin(now * 0.014) * 0.06 : 0);
+          }
+          drawBossModel(w, bf.pos, bf.yaw, BOSS_SCALE, {
+            mood: 'angry',
+            armRaise: bf.throwAnim > 0 ? 1 : 0.3,
+            talking: bf.throwAnim > 0,
+            hurt: bf.hurt,
+            holding: bf.throwAnim > 0.15 ? GARBAGE_COLORS[5] : null
+          }, now);
+          // hover jets under the boss
+          for (let k = -1; k <= 1; k += 2) {
+            const r = [Math.cos(bf.yaw), -Math.sin(bf.yaw)];
+            w.put(bf.pos[0] + r[0] * 0.8 * BOSS_SCALE, bf.pos[1] - 0.35, bf.pos[2] + r[1] * 0.8 * BOSS_SCALE, 0.4, 0.5 + Math.random() * 0.4, 0.4, [0.98, 0.55, 0.12], bf.yaw);
+          }
+          for (const b of bf.bags) {
+            w.put(b.x, b.y, b.z, 0.6, 0.55, 0.6, GARBAGE_COLORS[5], now * 0.01);
+            w.put(b.x, b.y + 0.35, b.z, 0.16, 0.14, 0.16, [0.95, 0.8, 0.2], 0);
+            const pulse = 1.2 + Math.sin(now * 0.02) * 0.3;
+            w.put(b.tx, b.ty + 0.06, b.tz, pulse * 2.2, 0.06, 0.18, [0.95, 0.2, 0.2], 0.785);
+            w.put(b.tx, b.ty + 0.06, b.tz, pulse * 2.2, 0.06, 0.18, [0.95, 0.2, 0.2], -0.785);
+          }
+          for (const m of bf.minions) {
+            drawGarbageBotModel(w, m.x, m.y, m.z, m.yaw, [0.42, 0.12, 0.14], [1, 0.3, 0.2], now, { sparky: true });
+          }
+          for (const b of bf.bolts) {
+            for (let k = 0; k < 3; k++) {
+              w.put(b.x - b.vx * 0.012 * k + (Math.random() - 0.5) * 0.15, b.y - b.vy * 0.012 * k, b.z - b.vz * 0.012 * k + (Math.random() - 0.5) * 0.15,
+                0.22 - k * 0.05, 0.22 - k * 0.05, 0.22 - k * 0.05, k === 0 ? [1, 1, 0.7] : [0.4, 0.9, 1], Math.random() * 6);
+            }
+          }
+          return w.n;
+        }
+
+        // ---------- D) Finale: the new boss directs the planting ----------
+        function startPlantingFinale() {
+          const P = cutscene.P;
+          hideFloraNearSegment(P[0], P[2], P[0] - 7.5, P[2] + 7.5, 7.5);
+          cutscene.saplings = [];
+          const spots = [];
+          for (let tries = 0; tries < 200 && spots.length < 15; tries++) {
+            const ang = Math.random() * Math.PI * 2;
+            const r = 3 + Math.random() * 8;
+            const x = P[0] + Math.cos(ang) * r, z = P[2] + Math.sin(ang) * r;
+            const y = getSurfaceYAt(x, z);
+            if (y === null) continue;
+            if (Math.hypot(x - cutscene.B[0], z - cutscene.B[2]) < 2.2) continue;
+            const toCam = ((x - P[0]) * -0.7071 + (z - P[2]) * 0.7071) / r;
+            if (toCam > 0.45) continue;
+            if (spots.some((s) => Math.hypot(s.x - x, s.z - z) < 1.8)) continue;
+            spots.push({ x, y, z, g: 0, delay: Infinity });
+          }
+          cutscene.saplings = spots;
+          cutscene.plantTargets = rivalBots.map(() => []);
+          spots.forEach((sp, i) => cutscene.plantTargets[i % rivalBots.length].push(sp));
+        }
+
+        function updatePlantingFinale(p, dt) {
+          if (!cutscene.plantTargets) return;
+          rivalBots.forEach((bot, i) => {
+            const queue = cutscene.plantTargets[i];
+            const sp = queue.find((s) => s.delay === Infinity);
+            if (!sp) return;
+            const dx = sp.x - bot.pos[0], dz = sp.z - bot.pos[2];
+            const d = Math.hypot(dx, dz);
+            if (d > 0.7) {
+              const step = Math.min(d, 7.5 * dt);
+              bot.pos[0] += (dx / d) * step;
+              bot.pos[2] += (dz / d) * step;
+              bot.yaw = Math.atan2(-dx, -dz);
+              bot.pos[1] += (surfaceOr(bot.pos[0], bot.pos[2], bot.pos[1]) + 0.1 - bot.pos[1]) * Math.min(1, 8 * dt);
+            } else {
+              sp.delay = 0;
+              for (let k = 0; k < 6; k++) {
+                burstCubes.push({
+                  x: sp.x, y: sp.y + 0.3, z: sp.z,
+                  vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 2, vz: (Math.random() - 0.5) * 3,
+                  rgb: [0.3, 0.85, 0.4], life: 0.5
+                });
+              }
+            }
+          });
+          if (p >= 1) cutscene.saplings.forEach((s) => { if (s.delay === Infinity) s.delay = Math.random() * 0.8; });
+        }
+
+        // ---------- E) Credits ----------
+        const SEEDLING_KEY = 'lumberbot_seedling_v1';
+        function showCredits() {
+          gameStateMode = 'credits';
+          setGameplayHudVisible(false);
+          try { localStorage.setItem(SEEDLING_KEY, '1'); } catch (_) {}
+          if (dom.creditsScreen) {
+            dom.creditsScreen.classList.remove('hidden', 'rolling');
+            void dom.creditsScreen.offsetWidth;
+            dom.creditsScreen.classList.add('rolling');
+          }
+          if (dom.btnCreditsDone) {
+            dom.btnCreditsDone.classList.add('hidden');
+            setTimeout(() => dom.btnCreditsDone && dom.btnCreditsDone.classList.remove('hidden'), 5000);
+          }
+        }
+        function syncSeedlingMark() {
+          let done = false;
+          try { done = localStorage.getItem(SEEDLING_KEY) === '1'; } catch (_) {}
+          if (dom.titleSeedling) dom.titleSeedling.classList.toggle('hidden', !done);
+        }
+        if (dom.btnCreditsDone) {
+          dom.btnCreditsDone.addEventListener('click', () => {
+            if (dom.creditsScreen) dom.creditsScreen.classList.add('hidden');
+            setupDemoScene();
+          });
+        }
+
+        // ---------- F) Real Game Over (+ the occasional strange signal) ----------
+        const SIGNAL_KEY = 'lumberbot_static_v1';
+        const SIGNAL_TEXT = 'JUST stun the other bots...';
+        const signal = { raf: 0, typed: 0, t: 0, done: false, onDone: null };
+
+        function realGameOver() {
+          let count = 0;
+          try {
+            count = (Number(localStorage.getItem(SIGNAL_KEY)) || 0) + 1;
+            localStorage.setItem(SIGNAL_KEY, String(count));
+          } catch (_) {}
+          if (count > 0 && count % 3 === 0) playSignal(() => showGameOverScreen());
+          else showGameOverScreen();
+        }
+
+        function playSignal(onDone) {
+          const ov = dom.signalOverlay;
+          if (!ov) { onDone(); return; }
+          gameStateMode = 'signal';
+          signal.typed = 0;
+          signal.t = 0;
+          signal.done = false;
+          signal.onDone = onDone;
+          if (dom.signalText) dom.signalText.textContent = '';
+          ov.classList.remove('hidden', 'fade');
+          SoundFX.playStatic(1.6);
+          const canvasEl = dom.signalStatic;
+          const ctx2d = canvasEl ? canvasEl.getContext('2d') : null;
+          const img = ctx2d ? ctx2d.createImageData(canvasEl.width, canvasEl.height) : null;
+          const glyphs = '▓▒░█#@%&*?!/\\<>';
+          let last = performance.now();
+          const tick = (now) => {
+            const dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            signal.t += dt;
+            if (img) {
+              const d = img.data;
+              for (let i = 0; i < d.length; i += 4) {
+                const v = Math.random() * 255;
+                d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+              }
+              ctx2d.putImageData(img, 0, 0);
+            }
+            if (signal.t > 1.4 && !signal.done) {
+              const target = Math.min(SIGNAL_TEXT.length, Math.floor((signal.t - 1.4) * 11));
+              if (target !== signal.typed) {
+                signal.typed = target;
+                if (Math.random() < 0.5) SoundFX.playStatic(0.08);
+              }
+              let out = SIGNAL_TEXT.slice(0, signal.typed);
+              if (signal.typed < SIGNAL_TEXT.length) {
+                for (let k = 0; k < 3; k++) out += glyphs[Math.floor(Math.random() * glyphs.length)];
+              }
+              if (dom.signalText) dom.signalText.textContent = out;
+              if (signal.typed >= SIGNAL_TEXT.length) { signal.done = true; signal.t = 0; }
+            } else if (signal.done && signal.t > 3.2) {
+              finishSignal();
+              return;
+            }
+            signal.raf = requestAnimationFrame(tick);
+          };
+          signal.raf = requestAnimationFrame(tick);
+        }
+
+        function finishSignal() {
+          cancelAnimationFrame(signal.raf);
+          const ov = dom.signalOverlay;
+          SoundFX.playStatic(0.4);
+          if (ov) ov.classList.add('fade');
+          setTimeout(() => {
+            if (ov) ov.classList.add('hidden');
+            const cb = signal.onDone;
+            signal.onDone = null;
+            if (cb) cb();
+          }, 450);
+        }
 
         function advanceToNextRound() {
           SoundFX.unlock();
@@ -4339,15 +5942,9 @@
             dimensionVisitCount++;
             currentDimIndex = (currentDimIndex + 1) % DIMENSIONS.length;
             lockCycleIndex = (lockCycleIndex + 1) % LOCK_DURATIONS.length;
-            gameStateMode = 'playing';
             updateRunRecordHUD();
             buildDimension(currentDimIndex);
-            const dim = DIMENSIONS[currentDimIndex];
-            if (fizzyOilTimer > 0) {
-              showToast(`🍾 FIZZY OIL 2X SPEED ACTIVE! → ${dim.name}`);
-            } else {
-              showToast(`ROUND ${roundNumber}: ${dim.name} (${LOCK_DURATIONS[lockCycleIndex]}s LOCK)`);
-            }
+            beginRoundCountdown();
           }, 95);
 
           setTimeout(() => {
@@ -4367,6 +5964,7 @@
 
         function playerChopTrees() {
           SoundFX.unlock();
+          if (gameStateMode === 'boss_fight') { bossFightMelee(); return; }
           if (gameStateMode !== 'playing') return;
           if (player.chopRecovery > 0) return;
 
@@ -4404,6 +6002,7 @@
               }
             });
             if (stunnedAny > 0) {
+              roundStunHits += stunnedAny;
               showToast(`⚡ SEISMIC SLAM STUNNED ${stunnedAny} BOT${stunnedAny > 1 ? 'S' : ''} (3s)!`);
               renderLeaderboard();
             }
@@ -4465,6 +6064,8 @@
 
         function triggerStunPulse() {
           SoundFX.unlock();
+          if (gameStateMode === 'garbage') { garbageStun(); return; }
+          if (gameStateMode === 'boss_fight') { bossFightZap(); return; }
           if (gameStateMode !== 'playing') return;
           if (stunCooldownRemaining > 0) {
             showToast(`STUN RECHARGING (${Math.ceil(stunCooldownRemaining)}s)`);
@@ -4517,6 +6118,7 @@
           }
 
           if (stunnedNames.length > 0) {
+            roundStunHits += stunnedNames.length;
             showToast(`⚡ STUNNED ${stunnedNames.join(', ')} FOR 5s!`);
             renderLeaderboard();
           } else {
@@ -4995,7 +6597,7 @@
             }
 
             const reach = Math.max(2.8, bot.axe.reachBlocks * 0.88) + bot.ability.reachAdd * 0.5;
-            const speed = bot.baseSpeed * bot.ability.speedBonus;
+            const speed = bot.baseSpeed * bot.ability.speedBonus * botSpeedMult();
 
             if (bot.targetNode) {
               const dx = bot.targetNode.x - bot.pos[0];
@@ -5018,7 +6620,7 @@
               bot.pos[1] += (desiredY - bot.pos[1]) * Math.min(1, 6.5 * dt);
 
               if (horizDist <= reach) {
-                bot.chopTimer -= dt * bot.axe.speedMult * bot.ability.chopRateBonus;
+                bot.chopTimer -= dt * bot.axe.speedMult * bot.ability.chopRateBonus * botChopMult();
                 if (bot.chopTimer <= 0) {
                   chopTreeNode(bot.targetNode);
                   bot.swingDuration = bot.axe.chopCooldown;
@@ -5082,7 +6684,7 @@
         }
 
         function updatePhysics(dt) {
-          if (gameStateMode !== 'playing') return;
+          if (gameStateMode !== 'playing' && gameStateMode !== 'boss_fight') return;
           const dim = DIMENSIONS[currentDimIndex];
           const abil = ABILITIES[playerAbilityIndex];
           if (player.swingTimer > 0) player.swingTimer = Math.max(0, player.swingTimer - dt);
@@ -5474,9 +7076,13 @@
             updateTimesUp(dt);
           } else if (gameStateMode === 'cutscene' || gameStateMode === 'gameover') {
             updateCutscene(dt);
+          } else if (gameStateMode === 'garbage' || gameStateMode === 'garbage_end') {
+            updateGarbageMode(dt);
+          } else if (gameStateMode === 'boss_fight') {
+            updateBossFight(dt);
           }
 
-          const dim = DIMENSIONS[currentDimIndex];
+          const dim = activeDim();
           currentFov += (68 - currentFov) * Math.min(1, 8 * dt);
 
           const mode = CAMERA_MODES[cameraModeIndex];
@@ -5514,6 +7120,11 @@
             camTarget[0] = player.pos[0];
             camTarget[1] = player.pos[1] + 1.35;
             camTarget[2] = player.pos[2];
+            if (arena === 'office') {
+              camEye[0] = Math.max(-14.2, Math.min(14.2, camEye[0]));
+              camEye[2] = Math.max(-14.2, Math.min(14.2, camEye[2]));
+              camEye[1] = Math.min(camEye[1], 6.2);
+            }
           }
 
           const aspect = canvas.width / Math.max(1, canvas.height);
@@ -5590,6 +7201,11 @@
               demoAxe.reachBlocks * 0.85,
               0
             );
+          } else if (arena === 'office') {
+            if (cutsceneOwnsCamera()) dynCount = drawCutsceneActors(dynCount, now);
+            dynCount = drawOfficeActors(dynCount, now);
+          } else if (arena === 'bossfight' && !cutsceneOwnsCamera()) {
+            dynCount = drawBossFightActors(dynCount, now);
           } else {
             if (cutsceneOwnsCamera()) {
               dynCount = drawCutsceneActors(dynCount, now);
@@ -5807,5 +7423,6 @@
       }
     })();
   </script>
+
 </body>
 </html>
