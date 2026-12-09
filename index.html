@@ -1406,7 +1406,7 @@
   <section id="gameover-screen" class="modal-screen hidden" aria-label="Game Over">
     <div class="title-card">
       <div class="game-logo-wrap">
-        <div class="game-kicker" style="color:#f87171;">FIRED &amp; OUT-CLEANED</div>
+        <div id="go-kicker" class="game-kicker" style="color:#f87171;">FIRED &amp; OUT-CLEANED</div>
         <h2 class="game-title" style="font-size:24px;background:linear-gradient(135deg,#ffffff,#f87171,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">GAME OVER</h2>
       </div>
 
@@ -3821,6 +3821,8 @@
           if (dom.goRoundsLasted) dom.goRoundsLasted.textContent = String(roundNumber);
           if (dom.goWins) dom.goWins.textContent = String(runWins);
           if (dom.goLosses) dom.goLosses.textContent = `${runLosses} / ${MAX_STRIKE_LOSSES}`;
+          const kicker = document.getElementById('go-kicker');
+          if (kicker) kicker.textContent = cutscene.kind === 'fight_lost' ? 'DEFEATED BY THE BOSS • SCRAPPED' : 'FIRED & OUT-CLEANED';
           if (dom.gameoverScreen) dom.gameoverScreen.classList.remove('hidden');
         }
 
@@ -4000,7 +4002,7 @@
                 act('shock', 1.7, 'player_close'),
                 act('crusher', 1.7, 'crusher'),
                 act('reveal', 1.6, 'roomba'),
-                say("Now get to my office, GARBAGE BOT. Those floors won't sweep themselves.", { shot: 'roomba' })
+                say("Nobody overthrows ME. You're SCRAP now. Permanently.", { shot: 'roomba' })
               ];
             case 'defy':
               return [
@@ -4093,7 +4095,7 @@
           fizzy:      { mood: 'gold', next: 'next_round', angry: false },
           praise:     { mood: 'good', next: 'next_round', angry: false },
           fired:      { mood: 'bad',  next: 'garbage',    angry: true,  cont: '🗑️ REPORT TO THE OFFICE' },
-          fight_lost: { mood: 'bad',  next: 'garbage',    angry: true,  cont: '🗑️ REPORT TO THE OFFICE', noResults: true },
+          fight_lost: { mood: 'bad',  next: 'gameover',   angry: true,  cont: '💀 GAME OVER', noResults: true },
           defy:       { mood: 'bad',  next: 'bossfight',  angry: true,  cont: '⚡ FIGHT!' },
           gb_intro:   { mood: 'bad',  next: 'gb_start',   angry: true,  cont: '🗑️ START CLEANING', noResults: true },
           gb_win:     { mood: 'gold', next: 'promote',    angry: false, cont: '🪓 BACK TO THE FOREST', noResults: true },
@@ -4457,6 +4459,11 @@
           if (!step) {
             cutscene.ended = true;
             cutscene.talking = false;
+            if (cutscene.kind === 'fight_lost') {
+              // No way back from a failed coup: straight to Game Over
+              setTimeout(() => { if (cutscene.active && cutscene.kind === 'fight_lost') onCutsceneContinue(); }, 1200);
+              return;
+            }
             showCutsceneResults();
             return;
           }
@@ -5562,6 +5569,7 @@
 
         function popMinion(i) {
           const m = bossFight.minions[i];
+          if (!m) return;
           for (let k = 0; k < 10; k++) {
             burstCubes.push({
               x: m.x, y: m.y + 0.4, z: m.z,
@@ -5679,8 +5687,9 @@
                   rgb: GARBAGE_COLORS[k % GARBAGE_COLORS.length], life: 0.6
                 });
               }
-              if (Math.hypot(player.pos[0] - b.tx, player.pos[2] - b.tz) < 1.8 && Math.abs(player.pos[1] - b.ty) < 2.0) hurtPlayer();
               bf.bags.splice(i, 1);
+              if (Math.hypot(player.pos[0] - b.tx, player.pos[2] - b.tz) < 1.8 && Math.abs(player.pos[1] - b.ty) < 2.0) hurtPlayer();
+              if (bf.ending) return;
             }
           }
 
@@ -5703,8 +5712,9 @@
             m.y = surfaceOr(m.x, m.z, m.y);
             m.yaw = Math.atan2(-dx, -dz);
             if (d < 0.95 && player.pos[1] < m.y + 1.3) {
-              hurtPlayer();
               popMinion(i);
+              hurtPlayer();
+              if (bf.ending) return;
             }
           }
 
