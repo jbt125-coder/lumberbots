@@ -4818,6 +4818,57 @@
         });
 
         // ==========================================
+        // ---------- Mobile zoom guard: stop tap-zoom, pinch in to reset ----------
+        (function setupZoomGuard() {
+          const meta = document.querySelector('meta[name="viewport"]');
+          const BASE = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+          const inAction = () => ['countdown', 'playing', 'boss_fight', 'garbage', 'garbage_end', 'times_up'].includes(gameStateMode);
+          const zoomed = () => !!(window.visualViewport && window.visualViewport.scale > 1.02);
+
+          function resetZoom() {
+            if (!meta) return;
+            // Re-applying the viewport tag makes iOS Safari snap back to 1x
+            meta.setAttribute('content', BASE.replace('initial-scale=1.0', 'initial-scale=0.99'));
+            requestAnimationFrame(() => {
+              meta.setAttribute('content', BASE);
+              window.scrollTo(0, 0);
+            });
+          }
+          window.resetGameZoom = resetZoom;
+
+          // 1) Rapid taps during gameplay never turn into a double-tap zoom
+          let lastTouchEnd = 0;
+          document.addEventListener('touchend', (e) => {
+            const t = performance.now();
+            if (inAction() && t - lastTouchEnd < 350 && e.cancelable) e.preventDefault();
+            lastTouchEnd = t;
+          }, { passive: false });
+          document.addEventListener('dblclick', (e) => { if (inAction()) e.preventDefault(); }, { passive: false });
+
+          // 2) Pinch in (squeeze) with two fingers to snap back to normal size
+          let pinchStart = 0;
+          const dist = (tl) => Math.hypot(tl[0].clientX - tl[1].clientX, tl[0].clientY - tl[1].clientY);
+          document.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) pinchStart = dist(e.touches);
+          }, { passive: true });
+          document.addEventListener('touchmove', (e) => {
+            if (pinchStart > 0 && e.touches.length === 2 && dist(e.touches) < pinchStart * 0.75) {
+              pinchStart = 0;
+              resetZoom();
+            }
+          }, { passive: true });
+          document.addEventListener('touchend', (e) => { if (e.touches.length < 2) pinchStart = 0; }, { passive: true });
+
+          // 3) If the page still ends up zoomed, fix it as soon as the fingers lift
+          if (window.visualViewport) {
+            let pending = 0;
+            window.visualViewport.addEventListener('resize', () => {
+              clearTimeout(pending);
+              pending = setTimeout(() => { if (zoomed()) resetZoom(); }, 700);
+            });
+          }
+        })();
+
         // 7c. ROUND STARTS, SPECIAL ARENAS & EXTRA ENDINGS
         // ==========================================
         let arena = 'island';        // 'island' | 'office' | 'bossfight'
