@@ -624,6 +624,35 @@
       opacity: 0.62;
     }
 
+    /* Power Stunner earned: super glowy until pressed */
+    #btn-stun.power-ready {
+      background: radial-gradient(circle at 50% 40%, #fffbe6 0%, #fde047 30%, #f472b6 65%, #a855f7 100%);
+      border-color: #ffffff;
+      opacity: 1;
+      animation: power-stun-glow 0.7s ease-in-out infinite alternate;
+    }
+    #btn-stun.power-ready svg {
+      stroke: #ffffff;
+      filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #fde047);
+    }
+    #btn-stun.power-ready span {
+      color: #ffffff;
+      text-shadow: 0 0 6px #fff, 0 0 12px #f472b6;
+    }
+    @keyframes power-stun-glow {
+      from {
+        transform: scale(1);
+        box-shadow: 0 0 18px 4px rgba(253, 224, 71, 0.85), 0 0 40px 10px rgba(244, 114, 182, 0.55), 0 0 70px 18px rgba(168, 85, 247, 0.35);
+      }
+      to {
+        transform: scale(1.12);
+        box-shadow: 0 0 28px 8px rgba(255, 255, 255, 0.95), 0 0 60px 18px rgba(253, 224, 71, 0.75), 0 0 100px 30px rgba(244, 114, 182, 0.5);
+      }
+    }
+    #stun-flash.power {
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.75) 0%, rgba(253, 224, 71, 0.5) 40%, rgba(168, 85, 247, 0.35) 75%, transparent 100%);
+    }
+
     #btn-thrust {
       background: linear-gradient(135deg, rgba(2, 132, 199, 0.65), rgba(56, 189, 248, 0.48));
       border-color: rgba(125, 211, 252, 0.68);
@@ -1341,7 +1370,7 @@
         </div>
         <div class="rules-list">
           <div>• <strong>Out-Chop Rival Bots:</strong> Beat CHOP-X9, TIMBER-02 &amp; TWIGGY-7 before the cycling <strong>30s → 60s → 90s</strong> timer hits 00:00.</div>
-          <div>• <strong>Fly, Stun &amp; Reforest:</strong> Hold <strong>THRUST</strong> to boost, release to sink &amp; chop. Fire <strong>STUN</strong> (20s CD) to freeze rivals for 5s. Clear all trees to summon a flock of three dimension birds that scatter turbo-growing seeds!</div>
+          <div>• <strong>Fly, Stun &amp; Reforest:</strong> Hold <strong>THRUST</strong> to boost, release to sink &amp; chop. Fire <strong>STUN</strong> (20s CD) to freeze rivals for 5s. Land 3 stun hits in a round to earn a glowing <strong>POWER STUNNER</strong> that freezes every bot on the map at once! Clear all trees to summon a flock of three dimension birds that scatter turbo-growing seeds!</div>
           <div>• <strong>1st Place Fizzy Oil:</strong> Finish 1st and the Boss Bot hands you a <strong>Bottle of Fizzy Oil</strong> for <strong>2.0× speed</strong> for 20s next round! Finish <strong>last</strong> and the Boss Bot gives you an “incentive” ⚡. <strong>3 last places</strong> = you’re FIRED (Game Over).</div>
         </div>
       </div>
@@ -3757,6 +3786,7 @@
           if (gameStateMode !== 'playing') return;
           gameStateMode = 'times_up';
           timesUpTimer = TIMES_UP_HOLD;
+          setPowerStunReady(false);
           lockRemaining = 0;
           shiftUnlocked = true;
 
@@ -4901,6 +4931,39 @@
         let runQuiet = true;
         let roundStunHits = 0;
 
+        // Power Stunner: land 3 stun hits in a round to earn one map-wide stun
+        const POWER_STUN_HITS_NEEDED = 3;
+        let powerStunProgress = 0;
+        let powerStunEarned = false; // earned this round (once per round)
+        let powerStunReady = false;  // earned and not yet used
+
+        function setPowerStunReady(ready) {
+          powerStunReady = ready;
+          if (dom.btnStun) {
+            dom.btnStun.classList.toggle('power-ready', ready);
+            dom.btnStun.setAttribute('aria-label', ready ? 'Power Stun: freeze all rival bots' : 'Stun Rival Bots for 5 Seconds');
+          }
+          if (ready && dom.stunLabel) dom.stunLabel.textContent = 'POWER';
+        }
+
+        function resetPowerStun() {
+          powerStunProgress = 0;
+          powerStunEarned = false;
+          setPowerStunReady(false);
+        }
+
+        function addPowerStunProgress(hits) {
+          if (powerStunEarned || hits <= 0) return;
+          powerStunProgress += hits;
+          if (powerStunProgress >= POWER_STUN_HITS_NEEDED) {
+            powerStunEarned = true;
+            setPowerStunReady(true);
+            setTimeout(() => {
+              if (powerStunReady) showToast('🌟 POWER STUNNER EARNED! PRESS STUN TO FREEZE ALL BOTS!');
+            }, 900);
+          }
+        }
+
         const OFFICE_DIM = {
           id: 'office',
           name: "BOSS'S OFFICE",
@@ -4955,6 +5018,7 @@
         function beginRoundCountdown() {
           arena = 'island';
           roundStunHits = 0;
+          resetPowerStun();
           restoreIslandHud();
 
           // Spawn at the centre, facing the direction with the most open view behind the camera
@@ -6089,6 +6153,7 @@
             });
             if (stunnedAny > 0) {
               roundStunHits += stunnedAny;
+              addPowerStunProgress(stunnedAny);
               showToast(`⚡ SEISMIC SLAM STUNNED ${stunnedAny} BOT${stunnedAny > 1 ? 'S' : ''} (3s)!`);
               renderLeaderboard();
             }
@@ -6148,11 +6213,42 @@
           renderLeaderboard();
         }
 
+        function firePowerStun() {
+          setPowerStunReady(false);
+          SoundFX.playStun();
+          setTimeout(() => SoundFX.playStun(), 120);
+          if (dom.stunFlash) {
+            dom.stunFlash.classList.add('power', 'active');
+            setTimeout(() => dom.stunFlash && dom.stunFlash.classList.remove('active'), 420);
+            setTimeout(() => dom.stunFlash && dom.stunFlash.classList.remove('power'), 900);
+          }
+
+          rivalBots.forEach((bot) => {
+            bot.stunTimer = Math.max(bot.stunTimer, STUN_DURATION);
+            // Starburst of stun rings around every bot, wherever they are
+            for (let k = 0; k < 4; k++) {
+              const a = (k / 4) * Math.PI * 2 + Math.random() * 0.5;
+              stunRings.push({
+                x: bot.pos[0],
+                y: bot.pos[1] + 1.1,
+                z: bot.pos[2],
+                vx: Math.cos(a) * 9,
+                vz: Math.sin(a) * 9,
+                life: 0.45
+              });
+            }
+          });
+          roundStunHits += rivalBots.length;
+          showToast(`🌟 POWER STUN! ALL ${rivalBots.length} BOTS FROZEN FOR 5s!`);
+          renderLeaderboard();
+        }
+
         function triggerStunPulse() {
           SoundFX.unlock();
           if (gameStateMode === 'garbage') { garbageStun(); return; }
           if (gameStateMode === 'boss_fight') { bossFightZap(); return; }
           if (gameStateMode !== 'playing') return;
+          if (powerStunReady) { firePowerStun(); return; }
           if (stunCooldownRemaining > 0) {
             showToast(`STUN RECHARGING (${Math.ceil(stunCooldownRemaining)}s)`);
             return;
@@ -6206,6 +6302,7 @@
           if (stunnedNames.length > 0) {
             roundStunHits += stunnedNames.length;
             showToast(`⚡ STUNNED ${stunnedNames.join(', ')} FOR 5s!`);
+            addPowerStunProgress(stunnedNames.length);
             renderLeaderboard();
           } else {
             showToast('⚡ STUN PULSE FIRED (NO BOTS IN RANGE)');
@@ -6777,6 +6874,11 @@
 
           if (stunCooldownRemaining > 0) {
             stunCooldownRemaining = Math.max(0, stunCooldownRemaining - dt);
+          }
+          if (powerStunReady) {
+            if (dom.btnStun) dom.btnStun.classList.remove('cooldown');
+            if (dom.stunLabel) dom.stunLabel.textContent = 'POWER';
+          } else if (stunCooldownRemaining > 0) {
             if (dom.btnStun) dom.btnStun.classList.add('cooldown');
             if (dom.stunLabel) dom.stunLabel.textContent = `${Math.ceil(stunCooldownRemaining)}S`;
           } else {
